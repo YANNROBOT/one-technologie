@@ -4918,3 +4918,24 @@ body.edu .bar .crown {
     --bleed: 16px;
   }
 }
+
+/* ---------- Un seul cadre pour toute la page, sur toutes les tailles d'écran (30 novembre 2026) ----------
+   Avant, la page sautait d'un coup à 1 440 px de large (de 1 180 px centrés à toute la largeur), et le pied de page
+   bleu dépassait des bords du reste de la page. Désormais la page grandit sans à-coup avec l'écran, et le pied de page
+   s'aligne sur les mêmes bords que les autres blocs. */
+:root {
+  --page: max(1180px, calc(100vw - 140px));
+  --edu-edge: 20px;
+}
+
+body.edu .end {
+  width: calc(100% - 2 * var(--edu-edge));
+  max-width: var(--page);
+  margin-inline: auto;
+}
+
+@media (max-width: 560px) {
+  :root {
+    --edu-edge: 16px;
+  }
+}
