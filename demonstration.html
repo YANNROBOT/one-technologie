@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="style.css?v=mx1kwbx1">
+    <link rel="stylesheet" href="style.css?v=mx31vu6s">
     <script>
       // Thème choisi avant l'affichage, pour éviter un éclair blanc en thème sombre.
       try {
@@ -46,8 +46,8 @@
         if (alt && (l === 'fr' || l === 'en') && l !== r.lang) location.replace(alt + location.search + location.hash);
       } catch (e) {}
     </script>
-    <script defer src="config.js?v=mx1kwbx1"></script>
-    <script defer src="script.js?v=mx1kwbx1"></script>
+    <script defer src="config.js?v=mx31vu6s"></script>
+    <script defer src="script.js?v=mx31vu6s"></script>
     <link rel="alternate" hreflang="fr" href="https://onetechnologie.com/demonstration.html">
     <link rel="alternate" hreflang="en" href="https://onetechnologie.com/en/demonstration.html">
     <link rel="alternate" hreflang="x-default" href="https://onetechnologie.com/demonstration.html">
@@ -267,33 +267,41 @@
               </div>
               <div class="edu-choices" data-q="Niveaux">
                 <p class="edu-choices-title" data-en="Levels taught">Niveaux enseignés</p>
-                <label class="edu-chip"><input type="checkbox" name="levels" value="prescolaire"><span data-en="Pre-school">Préscolaire</span></label>
-                <label class="edu-chip"><input type="checkbox" name="levels" value="primaire"><span data-en="Primary">Primaire</span></label>
-                <label class="edu-chip"><input type="checkbox" name="levels" value="college"><span data-en="Lower secondary">Collège</span></label>
-                <label class="edu-chip"><input type="checkbox" name="levels" value="lycee"><span data-en="Upper secondary">Lycée</span></label>
-                <label class="edu-chip"><input type="checkbox" name="levels" value="technique"><span data-en="Technical school">Lycée technique</span></label>
-                <label class="edu-chip"><input type="checkbox" name="levels" value="superieur"><span data-en="Higher education">Supérieur</span></label>
+                <div class="edu-chip-row">
+                  <label class="edu-chip"><input type="checkbox" name="levels" value="prescolaire"><span data-en="Pre-school">Préscolaire</span></label>
+                  <label class="edu-chip"><input type="checkbox" name="levels" value="primaire"><span data-en="Primary">Primaire</span></label>
+                  <label class="edu-chip"><input type="checkbox" name="levels" value="college"><span data-en="Lower secondary">Collège</span></label>
+                  <label class="edu-chip"><input type="checkbox" name="levels" value="lycee"><span data-en="Upper secondary">Lycée</span></label>
+                  <label class="edu-chip"><input type="checkbox" name="levels" value="technique"><span data-en="Technical school">Lycée technique</span></label>
+                  <label class="edu-chip"><input type="checkbox" name="levels" value="superieur"><span data-en="Higher education">Supérieur</span></label>
+                </div>
               </div>
               <div class="edu-choices" data-q="Personnel">
                 <p class="edu-choices-title" data-en="Number of staff (teachers and administration)">Nombre de personnes (professeurs et administration)</p>
-                <label class="edu-chip"><input type="radio" name="staff" value="moins-20"><span data-en="Fewer than 20">Moins de 20</span></label>
-                <label class="edu-chip"><input type="radio" name="staff" value="20-50"><span data-en="20 to 50">20 à 50</span></label>
-                <label class="edu-chip"><input type="radio" name="staff" value="50-100"><span data-en="50 to 100">50 à 100</span></label>
-                <label class="edu-chip"><input type="radio" name="staff" value="plus-100"><span data-en="More than 100">Plus de 100</span></label>
+                <div class="edu-chip-row">
+                  <label class="edu-chip"><input type="radio" name="staff" value="moins-20"><span data-en="Fewer than 20">Moins de 20</span></label>
+                  <label class="edu-chip"><input type="radio" name="staff" value="20-50"><span data-en="20 to 50">20 à 50</span></label>
+                  <label class="edu-chip"><input type="radio" name="staff" value="50-100"><span data-en="50 to 100">50 à 100</span></label>
+                  <label class="edu-chip"><input type="radio" name="staff" value="plus-100"><span data-en="More than 100">Plus de 100</span></label>
+                </div>
               </div>
 
               <p class="demo-group" data-en="The demo">La démonstration</p>
               <div class="edu-choices" data-q="Forme souhaitée" data-required>
                 <p class="edu-choices-title"><span data-en="How would you like it?">Comment la souhaitez-vous ?</span> <i class="req" aria-hidden="true">*</i></p>
-                <label class="edu-chip"><input type="radio" name="mode" value="sur-place"><span data-en="At our school">Dans notre établissement</span></label>
-                <label class="edu-chip"><input type="radio" name="mode" value="en-ligne"><span data-en="Online (video call)">En ligne (visioconférence)</span></label>
-                <label class="edu-chip"><input type="radio" name="mode" value="telephone"><span data-en="By phone">Par téléphone</span></label>
+                <div class="edu-chip-row">
+                  <label class="edu-chip"><input type="radio" name="mode" value="sur-place"><span data-en="At our school">Dans notre établissement</span></label>
+                  <label class="edu-chip"><input type="radio" name="mode" value="en-ligne"><span data-en="Online (video call)">En ligne (visioconférence)</span></label>
+                  <label class="edu-chip"><input type="radio" name="mode" value="telephone"><span data-en="By phone">Par téléphone</span></label>
+                </div>
               </div>
               <div class="edu-choices" data-q="Moments possibles">
                 <p class="edu-choices-title" data-en="When suits you?">Quels moments vous conviennent ?</p>
-                <label class="edu-chip"><input type="checkbox" name="when" value="matin"><span data-en="Weekday mornings">En semaine, le matin</span></label>
-                <label class="edu-chip"><input type="checkbox" name="when" value="apres-midi"><span data-en="Weekday afternoons">En semaine, l’après-midi</span></label>
-                <label class="edu-chip"><input type="checkbox" name="when" value="samedi"><span data-en="Saturday">Le samedi</span></label>
+                <div class="edu-chip-row">
+                  <label class="edu-chip"><input type="checkbox" name="when" value="matin"><span data-en="Weekday mornings">En semaine, le matin</span></label>
+                  <label class="edu-chip"><input type="checkbox" name="when" value="apres-midi"><span data-en="Weekday afternoons">En semaine, l’après-midi</span></label>
+                  <label class="edu-chip"><input type="checkbox" name="when" value="samedi"><span data-en="Saturday">Le samedi</span></label>
+                </div>
               </div>
               <label data-q="Questions"><span data-en="Your questions or what you would like to see (optional)">Vos questions ou ce que vous voulez voir (facultatif)</span><textarea name="details" rows="3" maxlength="1500"></textarea></label>
 

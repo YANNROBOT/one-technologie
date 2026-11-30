@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="style.css?v=mx1kwbx1">
+    <link rel="stylesheet" href="style.css?v=mx31vu6s">
     <script>
       // Thème choisi avant l'affichage, pour éviter un éclair blanc en thème sombre.
       try {
@@ -46,8 +46,8 @@
         if (alt && (l === 'fr' || l === 'en') && l !== r.lang) location.replace(alt + location.search + location.hash);
       } catch (e) {}
     </script>
-    <script defer src="config.js?v=mx1kwbx1"></script>
-    <script defer src="script.js?v=mx1kwbx1"></script>
+    <script defer src="config.js?v=mx31vu6s"></script>
+    <script defer src="script.js?v=mx31vu6s"></script>
     <link rel="alternate" hreflang="fr" href="https://onetechnologie.com/education.html">
     <link rel="alternate" hreflang="en" href="https://onetechnologie.com/en/education.html">
     <link rel="alternate" hreflang="x-default" href="https://onetechnologie.com/education.html">
@@ -223,7 +223,7 @@
               <a class="btn line" href="telechargements.html"><svg class="one-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="icon-tint" stroke="none"><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15z"/></g><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/><path d="M12 4v10.5M7.5 10 12 14.5 16.5 10"/></svg><span data-en="Download">Télécharger</span></a>
             </div>
           </div>
-          <figure class="shot tilt"><img decoding="async" src="assets/captures/admin-accueil.jpg?v=mx1kwbx1" width="2160" height="1350" loading="lazy" alt="Accueil du logiciel Ponctua." data-en-alt="Ponctua software home."></figure>
+          <figure class="shot tilt"><img decoding="async" src="assets/captures/admin-accueil.jpg?v=mx31vu6s" width="2160" height="1350" loading="lazy" alt="Accueil du logiciel Ponctua." data-en-alt="Ponctua software home."></figure>
         </div>
       </section>
 
@@ -386,17 +386,21 @@
                   </div>
                   <div class="edu-choices" data-q="Niveaux">
                     <p class="edu-choices-title" data-en="Levels taught">Niveaux enseignés</p>
-                    <label class="edu-chip"><input type="checkbox" name="levels" value="prescolaire"><span data-en="Pre-school">Préscolaire</span></label>
-                    <label class="edu-chip"><input type="checkbox" name="levels" value="primaire"><span data-en="Primary">Primaire</span></label>
-                    <label class="edu-chip"><input type="checkbox" name="levels" value="college"><span data-en="Lower secondary">Collège</span></label>
-                    <label class="edu-chip"><input type="checkbox" name="levels" value="lycee"><span data-en="Upper secondary">Lycée</span></label>
-                    <label class="edu-chip"><input type="checkbox" name="levels" value="technique"><span data-en="Technical school">Lycée technique</span></label>
-                    <label class="edu-chip"><input type="checkbox" name="levels" value="superieur"><span data-en="Higher education">Supérieur</span></label>
+                    <div class="edu-chip-row">
+                      <label class="edu-chip"><input type="checkbox" name="levels" value="prescolaire"><span data-en="Pre-school">Préscolaire</span></label>
+                      <label class="edu-chip"><input type="checkbox" name="levels" value="primaire"><span data-en="Primary">Primaire</span></label>
+                      <label class="edu-chip"><input type="checkbox" name="levels" value="college"><span data-en="Lower secondary">Collège</span></label>
+                      <label class="edu-chip"><input type="checkbox" name="levels" value="lycee"><span data-en="Upper secondary">Lycée</span></label>
+                      <label class="edu-chip"><input type="checkbox" name="levels" value="technique"><span data-en="Technical school">Lycée technique</span></label>
+                      <label class="edu-chip"><input type="checkbox" name="levels" value="superieur"><span data-en="Higher education">Supérieur</span></label>
+                    </div>
                   </div>
                   <div class="edu-choices" data-q="Site actuel" data-required>
                     <p class="edu-choices-title"><span data-en="Do you already have a website?">Avez-vous déjà un site ?</span> <i class="req" aria-hidden="true">*</i></p>
-                    <label class="edu-chip"><input type="radio" name="current" value="non"><span data-en="No, it will be our first">Non, ce sera le premier</span></label>
-                    <label class="edu-chip"><input type="radio" name="current" value="refaire"><span data-en="Yes, to be redone">Oui, à refaire</span></label>
+                    <div class="edu-chip-row">
+                      <label class="edu-chip"><input type="radio" name="current" value="non"><span data-en="No, it will be our first">Non, ce sera le premier</span></label>
+                      <label class="edu-chip"><input type="radio" name="current" value="refaire"><span data-en="Yes, to be redone">Oui, à refaire</span></label>
+                    </div>
                   </div>
                 </fieldset>
 
@@ -404,33 +408,41 @@
                   <legend class="sr-only" data-en="The website">Le site</legend>
                   <div class="edu-choices" data-q="Contenu souhaité" data-required>
                     <p class="edu-choices-title"><span data-en="What should the website show?">Que doit montrer le site ?</span> <i class="req" aria-hidden="true">*</i></p>
-                    <label class="edu-chip"><input type="checkbox" name="pages" value="presentation"><span data-en="Presentation of the school">Présentation de l’établissement</span></label>
-                    <label class="edu-chip"><input type="checkbox" name="pages" value="niveaux"><span data-en="Levels and classes">Niveaux et classes</span></label>
-                    <label class="edu-chip"><input type="checkbox" name="pages" value="inscriptions"><span data-en="Enrolment">Inscriptions</span></label>
-                    <label class="edu-chip"><input type="checkbox" name="pages" value="documents"><span data-en="Documents to download">Documents à télécharger</span></label>
-                    <label class="edu-chip"><input type="checkbox" name="pages" value="actualites"><span data-en="News and events">Actualités et événements</span></label>
-                    <label class="edu-chip"><input type="checkbox" name="pages" value="photos"><span data-en="Photo galleries">Galeries de photos</span></label>
-                    <label class="edu-chip"><input type="checkbox" name="pages" value="resultats"><span data-en="Exam results">Résultats des examens</span></label>
-                    <label class="edu-chip"><input type="checkbox" name="pages" value="contact"><span data-en="Contact, map, WhatsApp">Contact, plan, WhatsApp</span></label>
+                    <div class="edu-chip-row">
+                      <label class="edu-chip"><input type="checkbox" name="pages" value="presentation"><span data-en="Presentation of the school">Présentation de l’établissement</span></label>
+                      <label class="edu-chip"><input type="checkbox" name="pages" value="niveaux"><span data-en="Levels and classes">Niveaux et classes</span></label>
+                      <label class="edu-chip"><input type="checkbox" name="pages" value="inscriptions"><span data-en="Enrolment">Inscriptions</span></label>
+                      <label class="edu-chip"><input type="checkbox" name="pages" value="documents"><span data-en="Documents to download">Documents à télécharger</span></label>
+                      <label class="edu-chip"><input type="checkbox" name="pages" value="actualites"><span data-en="News and events">Actualités et événements</span></label>
+                      <label class="edu-chip"><input type="checkbox" name="pages" value="photos"><span data-en="Photo galleries">Galeries de photos</span></label>
+                      <label class="edu-chip"><input type="checkbox" name="pages" value="resultats"><span data-en="Exam results">Résultats des examens</span></label>
+                      <label class="edu-chip"><input type="checkbox" name="pages" value="contact"><span data-en="Contact, map, WhatsApp">Contact, plan, WhatsApp</span></label>
+                    </div>
                   </div>
                   <div class="edu-choices" data-q="Adresse web">
                     <p class="edu-choices-title" data-en="A web address (domain name)?">Une adresse web (nom de domaine) ?</p>
-                    <label class="edu-chip"><input type="radio" name="domain" value="oui"><span data-en="We already have one">Nous en avons une</span></label>
-                    <label class="edu-chip"><input type="radio" name="domain" value="non"><span data-en="To be created">À créer</span></label>
-                    <label class="edu-chip"><input type="radio" name="domain" value="ne-sait-pas"><span data-en="I don’t know">Je ne sais pas</span></label>
+                    <div class="edu-chip-row">
+                      <label class="edu-chip"><input type="radio" name="domain" value="oui"><span data-en="We already have one">Nous en avons une</span></label>
+                      <label class="edu-chip"><input type="radio" name="domain" value="non"><span data-en="To be created">À créer</span></label>
+                      <label class="edu-chip"><input type="radio" name="domain" value="ne-sait-pas"><span data-en="I don’t know">Je ne sais pas</span></label>
+                    </div>
                   </div>
                   <div class="edu-choices" data-q="Logo et photos">
                     <p class="edu-choices-title" data-en="Logo and photos">Logo et photos</p>
-                    <label class="edu-chip"><input type="radio" name="media" value="oui"><span data-en="We have them">Nous les avons</span></label>
-                    <label class="edu-chip"><input type="radio" name="media" value="partie"><span data-en="Some of them">En partie</span></label>
-                    <label class="edu-chip"><input type="radio" name="media" value="creer"><span data-en="To be made">À faire</span></label>
+                    <div class="edu-chip-row">
+                      <label class="edu-chip"><input type="radio" name="media" value="oui"><span data-en="We have them">Nous les avons</span></label>
+                      <label class="edu-chip"><input type="radio" name="media" value="partie"><span data-en="Some of them">En partie</span></label>
+                      <label class="edu-chip"><input type="radio" name="media" value="creer"><span data-en="To be made">À faire</span></label>
+                    </div>
                   </div>
                   <div class="edu-choices" data-q="Délai">
                     <p class="edu-choices-title" data-en="Deadline">Délai</p>
-                    <label class="edu-chip"><input type="radio" name="deadline" value="souple" checked><span data-en="No set date">Pas de date précise</span></label>
-                    <label class="edu-chip"><input type="radio" name="deadline" value="urgent"><span data-en="Urgent (less than 2 weeks)">Urgent (moins de 2 semaines)</span></label>
-                    <label class="edu-chip"><input type="radio" name="deadline" value="mois"><span data-en="Within the month">Dans le mois</span></label>
-                    <label class="edu-chip"><input type="radio" name="deadline" value="trimestre"><span data-en="In 1 to 3 months">Dans 1 à 3 mois</span></label>
+                    <div class="edu-chip-row">
+                      <label class="edu-chip"><input type="radio" name="deadline" value="souple" checked><span data-en="No set date">Pas de date précise</span></label>
+                      <label class="edu-chip"><input type="radio" name="deadline" value="urgent"><span data-en="Urgent (less than 2 weeks)">Urgent (moins de 2 semaines)</span></label>
+                      <label class="edu-chip"><input type="radio" name="deadline" value="mois"><span data-en="Within the month">Dans le mois</span></label>
+                      <label class="edu-chip"><input type="radio" name="deadline" value="trimestre"><span data-en="In 1 to 3 months">Dans 1 à 3 mois</span></label>
+                    </div>
                   </div>
                 </fieldset>
 

@@ -4873,3 +4873,48 @@ body.edu .bar .crown {
     animation: none;
   }
 }
+
+/* ---------- Pastilles des formulaires de l'Éducation sur une seule ligne qui glisse, sur téléphone (30 novembre 2026) ----------
+   Comme les filtres d'une application de musique : la rangée va jusqu'au bord de la fenêtre ou de la carte et se fait
+   glisser du doigt. --bleed vaut la marge intérieure de ce qui contient la rangée. */
+.edu-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.form {
+  --bleed: clamp(22px, 3.5vw, 40px);
+}
+
+.edu-dialog-body {
+  --bleed: 22px;
+}
+
+@media (max-width: 760px) {
+  .edu-chip-row {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--bleed, 0px) * -1);
+    padding: 3px var(--bleed, 0px) 5px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--bleed, 0px);
+    scrollbar-width: none;
+  }
+
+  .edu-chip-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .edu-chip-row > * {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 560px) {
+  .edu-dialog-body {
+    --bleed: 16px;
+  }
+}

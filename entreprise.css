@@ -8459,3 +8459,90 @@ body.company .bar-pill .crown {
     translate: none;
   }
 }
+
+/* ==========================================================================
+   30 novembre 2026, sur téléphone (demandé par l'utilisateur sur captures)
+   ========================================================================== */
+
+/* Les rangées de pastilles (filtres des réalisations, raccourcis des services, outils d'un projet, choix du devis)
+   tiennent sur une seule ligne qu'on fait glisser du doigt, comme les filtres d'une application de musique.
+   La rangée va jusqu'au bord de l'écran ; la première pastille reste alignée sur le texte. */
+@media (max-width: 760px) {
+  .filters,
+  .jump,
+  .proj-tools {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin-inline: calc(50% - 50vw);
+    padding: 6px calc(50vw - 50%) 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: calc(50vw - 50%);
+    scrollbar-width: none;
+  }
+  .qd-chips {
+    flex-wrap: nowrap;
+    margin-inline: calc(clamp(24px, 3vw, 38px) * -1);
+    padding: 4px clamp(24px, 3vw, 38px) 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: clamp(24px, 3vw, 38px);
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar,
+  .jump::-webkit-scrollbar,
+  .proj-tools::-webkit-scrollbar,
+  .qd-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .filters > *,
+  .jump > *,
+  .proj-tools > *,
+  .qd-chips > * {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  /* La devise tient sur une seule ligne. */
+  .quote-card {
+    padding-inline: 18px;
+  }
+  .quote-card blockquote {
+    font-size: clamp(15px, 4.9vw, 19.5px);
+    white-space: nowrap;
+  }
+}
+
+/* Le bouton du menu : les deux traits partent du centre exact du bouton, donc la croix est bien centrée
+   (avant, elle était posée à 2,5 px du haut d'une boîte de 7 px et pouvait se décaler d'un pixel). */
+.menu-btn span {
+  width: 16px;
+  height: 16px;
+}
+.menu-btn span::before,
+.menu-btn span::after {
+  top: calc(50% - 1px);
+  transform-origin: 50% 50%;
+}
+.menu-btn span::before {
+  top: calc(50% - 1px);
+  transform: translateY(-3px);
+}
+.menu-btn span::after {
+  top: calc(50% - 1px);
+  transform: translateY(3px);
+}
+.menu-btn[aria-expanded='true'] span::before {
+  top: calc(50% - 1px);
+  transform: rotate(45deg);
+}
+.menu-btn[aria-expanded='true'] span::after {
+  top: calc(50% - 1px);
+  transform: rotate(-45deg);
+}
+
+/* Carrousel de l'accueil sans fin : pendant le saut d'une copie à la vraie carte, rien ne s'anime (le saut ne se voit pas). */
+.svc-track.is-jumping .svc-slide,
+.svc-track.is-jumping .svc-slide * {
+  transition: none !important;
+}

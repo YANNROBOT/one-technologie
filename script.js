@@ -1316,26 +1316,57 @@
 
 
   // ---------- Accueil : le carrousel des services (la carte la plus proche du centre est mise en avant) ----------
+  // Il tourne sans fin (30 novembre 2026) : quelques copies des cartes sont posées avant et après les vraies. Quand le
+  // défilement s'arrête sur une copie, la rangée est replacée d'un coup sur la vraie carte, à l'identique : on ne voit
+  // jamais la rangée repartir en arrière après la dernière carte.
   [].forEach.call(document.querySelectorAll('[data-carousel]'), function (box) {
     var track = box.querySelector('[data-carousel-track]');
-    var slides = [].slice.call(track.children);
+    var real = [].slice.call(track.children);
+    var n = real.length;
     var dotsBox = box.querySelector('[data-carousel-dots]');
     var en = document.documentElement.lang === 'en';
-    var dots = slides.map(function (slide, i) {
+    // Une copie ne se lit pas, ne se parcourt pas au clavier et ne garde pas l'ancre de la carte (#service-web…).
+    var copy = function (slide) {
+      var clone = slide.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.setAttribute('aria-hidden', 'true');
+      clone.setAttribute('inert', '');
+      clone.classList.add('is-copy');
+      [].forEach.call(clone.querySelectorAll('a, button'), function (el) {
+        el.setAttribute('tabindex', '-1');
+      });
+      return clone;
+    };
+    var k = n > 1 ? Math.min(n, 3) : 0;
+    real.slice(0, k).forEach(function (slide) {
+      track.appendChild(copy(slide));
+    });
+    real.slice(n - k).reverse().forEach(function (slide) {
+      track.insertBefore(copy(slide), track.firstChild);
+    });
+    var slides = [].slice.call(track.children);
+    // Le rang d'une carte (copie ou vraie) parmi les vraies : 0 à n - 1.
+    var realIndex = function (i) {
+      return (((i - k) % n) + n) % n;
+    };
+    var dots = real.map(function (slide, i) {
       var dot = document.createElement('button');
       dot.type = 'button';
       dot.setAttribute('aria-label', (en ? 'Service ' : 'Service ') + (i + 1));
       dot.addEventListener('click', function () {
-        go(i);
+        go(k + i);
       });
       dotsBox.appendChild(dot);
       return dot;
     });
     var current = -1;
+    var place = function (i) {
+      var slide = slides[i];
+      return slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
+    };
     function go(i) {
-      // Les flèches et le défilement automatique font le tour : après la dernière carte, retour à la première.
-      var slide = slides[(i + slides.length) % slides.length];
-      track.scrollTo({ left: slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: place(i), behavior: still ? 'auto' : 'smooth' });
     }
     function mark() {
       var middle = track.scrollLeft + track.clientWidth / 2;
@@ -1354,13 +1385,37 @@
         slide.classList.toggle('is-on', i === best);
       });
       dots.forEach(function (dot, i) {
-        dot.setAttribute('aria-current', String(i === best));
+        dot.setAttribute('aria-current', String(i === realIndex(best)));
+      });
+    }
+    // Replace la rangée sur la vraie carte quand elle s'est arrêtée sur une copie (sans animation ni aimantation).
+    var touching = false;
+    function settle() {
+      if (!k || touching) return;
+      mark();
+      if (current >= k && current < k + n) return;
+      var target = k + realIndex(current);
+      track.classList.add('is-jumping');
+      track.style.scrollSnapType = 'none';
+      track.style.scrollBehavior = 'auto';
+      track.scrollLeft = place(target);
+      current = -1;
+      mark();
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          track.style.scrollSnapType = '';
+          track.style.scrollBehavior = '';
+          track.classList.remove('is-jumping');
+        });
       });
     }
     var waiting = false;
+    var resting = 0;
     track.addEventListener(
       'scroll',
       function () {
+        clearTimeout(resting);
+        resting = setTimeout(settle, 160);
         if (waiting) return;
         waiting = true;
         requestAnimationFrame(function () {
@@ -1370,6 +1425,18 @@
       },
       { passive: true },
     );
+    track.addEventListener(
+      'touchstart',
+      function () {
+        touching = true;
+      },
+      { passive: true },
+    );
+    track.addEventListener('touchend', function () {
+      touching = false;
+      clearTimeout(resting);
+      resting = setTimeout(settle, 160);
+    });
     // Les flèches sont facultatives : la couverture de l'accueil n'en a plus (17 novembre 2026).
     var prev = box.querySelector('[data-carousel-prev]');
     var next = box.querySelector('[data-carousel-next]');
@@ -1389,10 +1456,14 @@
       if (i >= 0 && i !== current) go(i);
     });
     window.addEventListener('resize', function () {
+      var keep = current >= 0 ? current : k + 1;
+      track.style.scrollBehavior = 'auto';
+      track.scrollLeft = place(keep);
+      track.style.scrollBehavior = '';
       current = -1;
       mark();
     });
-    track.scrollLeft = slides[1].offsetLeft - (track.clientWidth - slides[1].offsetWidth) / 2;
+    track.scrollLeft = place(k + Math.min(1, n - 1));
     mark();
 
     // Défilement automatique (data-autoplay) : une carte toutes les 4,5 secondes, ou au rythme donné en millisecondes
