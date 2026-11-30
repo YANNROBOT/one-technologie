@@ -7516,18 +7516,6 @@ body.company .client-link:focus-visible span {
   }
 }
 
-/* Page Contact : la ligne pour les clients, sous les coordonnées. */
-.client-line {
-  margin: 22px 0 0;
-  color: var(--ink-2);
-  font-size: 14.5px;
-  text-align: center;
-}
-.client-line a {
-  color: var(--ink);
-  font-weight: 600;
-  text-underline-offset: 3px;
-}
 
 /* ---------- Barre du haut : de l'air au-dessus, et plus petite encore (16 novembre 2026) ----------
    Demandé par l'utilisateur. La pilule descend de 12 px sous le bord de l'écran ; le logo, les liens et les
@@ -8641,5 +8629,54 @@ body.company .end {
   .pill-btn > span:first-child {
     min-width: 0;
     text-wrap: balance;
+  }
+}
+
+/* ==========================================================================
+   30 novembre 2026, sur captures de téléphone : moins d'espace autour des rangées de pastilles, pastilles un peu
+   plus grandes, et un bloc « Déjà client ? » sur la page Contact
+   ========================================================================== */
+
+/* Page Services : les raccourcis vers les services, plus près du bandeau du haut et des cartes. */
+.jump {
+  margin-top: calc(clamp(90px, 11vw, 150px) * -0.78);
+}
+.jump + .svcs {
+  margin-top: calc(clamp(90px, 11vw, 150px) * -0.74);
+}
+
+/* Page Réalisations : les filtres, plus près du bandeau du haut et des réalisations. */
+main > section:has(> .filters:first-child) {
+  margin-top: calc(clamp(90px, 11vw, 150px) * -0.78);
+}
+.filters {
+  margin-bottom: clamp(18px, 2.4vw, 30px);
+}
+
+/* Les pastilles, un peu plus grandes. */
+.filters button {
+  padding: 11px 19px;
+  font-size: 14.5px;
+}
+.jump a {
+  gap: 9px;
+  padding: 11px 19px 11px 14px;
+  font-size: 14.5px;
+}
+.jump .one-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Page Contact : « Déjà client ? », le même bloc que « Demander un devis ? », juste dessous, dessin à gauche. */
+.quote-cta + .client-cta {
+  margin-top: calc(clamp(90px, 11vw, 150px) * -0.82);
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+  background: var(--tint-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+@media (max-width: 760px) {
+  .quote-cta + .client-cta {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
