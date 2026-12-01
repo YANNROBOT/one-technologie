@@ -2978,7 +2978,6 @@ main {
   }
 
   .marquee-track,
-  .live-dot::before,
   .chev path,
   .menu-panel.open,
   .tab-panel.show,
@@ -8368,42 +8367,8 @@ body.company .bar-pill .crown {
 .live-item:focus-within .live-frame {
   translate: 0 -5px;
 }
-/* Une seule ligne fine : le point qui clignote, « En ligne », l'adresse. */
-.live-meta {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 4px 10px;
-  margin-top: 22px;
-  color: var(--ink-3);
-  font-size: 12px;
-}
-.live-dot {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--ink-2);
-  font-weight: 600;
-}
-.live-dot::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: currentColor;
-  animation: live-blink 1.8s ease-in-out infinite;
-}
-@keyframes live-blink {
-  50% {
-    opacity: 0.25;
-  }
-}
-.live-url {
-  font-family: var(--mono);
-}
 .live-item h3 {
-  margin-top: 8px;
+  margin-top: 22px;
   font-size: clamp(24px, 2.2vw, 30px);
   letter-spacing: -0.03em;
   line-height: 1.1;
