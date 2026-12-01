@@ -7052,7 +7052,7 @@ body.bare main {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.qd-step h1 {
+.qd-step :is(h1, h2) {
   margin: 0;
   font-size: clamp(24px, 2.6vw, 34px);
   outline: none;
@@ -7264,7 +7264,7 @@ body.bare main {
   outline: none;
   animation: qd-in 420ms var(--ease) both;
 }
-.qd-done h1 {
+.qd-done :is(h1, h2) {
   margin: 0;
   font-size: clamp(26px, 3vw, 38px);
   background: var(--title-grad);
@@ -8679,4 +8679,67 @@ main > section:has(> .filters:first-child) {
   .quote-cta + .client-cta {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ---------- Barre de défilement du site (1er décembre 2026) ----------
+   Celle de Windows est masquée ; script.js pose la nôtre au bord droit (« page-scroll ») quand l'appareil a une souris
+   (classe « page-scroll-on » sur <html>). Fine et discrète, elle n'apparaît que pendant le défilement, quand la souris
+   approche du bord droit ou pendant qu'on la fait glisser ; elle s'élargit au survol. */
+html.page-scroll-on {
+  scrollbar-width: none;
+}
+html.page-scroll-on::-webkit-scrollbar {
+  display: none;
+}
+.page-scroll {
+  position: fixed;
+  top: 8px;
+  right: 2px;
+  bottom: 8px;
+  z-index: 2147483000;
+  width: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+.page-scroll.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.page-scroll.none {
+  display: none;
+}
+.page-scroll-thumb {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  width: 5px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--page-scroll, rgba(33, 37, 41, 0.42));
+  box-shadow: 0 0 0 1px var(--page-scroll-edge, rgba(255, 255, 255, 0.5));
+  cursor: grab;
+  transition:
+    width 200ms ease,
+    background-color 200ms ease;
+}
+.page-scroll:hover .page-scroll-thumb,
+.page-scroll.drag .page-scroll-thumb {
+  width: 9px;
+  background: var(--page-scroll-strong, rgba(33, 37, 41, 0.72));
+}
+.page-scroll.drag .page-scroll-thumb {
+  cursor: grabbing;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-scroll,
+  .page-scroll-thumb {
+    transition: none;
+  }
+}
+/* Couleurs de la barre : platine, l'encre du thème (noir en clair, blanc en sombre). */
+body.company {
+  --page-scroll: color-mix(in srgb, var(--ink) 42%, transparent);
+  --page-scroll-strong: color-mix(in srgb, var(--ink) 72%, transparent);
+  --page-scroll-edge: color-mix(in srgb, var(--page) 60%, transparent);
 }

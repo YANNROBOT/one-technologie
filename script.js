@@ -551,7 +551,7 @@
       showError('');
       countMessage();
       summary();
-      if (focus) steps[n - 1].querySelector('h1').focus({ preventScroll: true });
+      if (focus) steps[n - 1].querySelector('h1, h2').focus({ preventScroll: true });
     };
     back.addEventListener('click', function () {
       if (step > 1) show(step - 1, true);
@@ -1856,6 +1856,137 @@
     [].forEach.call(blocks, function (block) {
       watch.observe(block);
     });
+  })();
+
+  // ---------- Barre de défilement du site (1er décembre 2026) ----------
+  // Celle de Windows est masquée (styles « page-scroll ») et remplacée par une barre fine au dessin du site, posée au
+  // bord droit. Elle n'apparaît que pendant le défilement, quand la souris s'approche du bord droit ou pendant qu'on la
+  // fait glisser, puis s'efface. Elle se fait glisser à la souris, et un clic sur son rail avance d'un écran.
+  // Seulement avec une souris ou un pavé tactile : sur téléphone et tablette, l'indicateur du système apparaît déjà
+  // seulement pendant le défilement.
+  (function () {
+    if (!matchMedia('(pointer: fine)').matches) return;
+    root.classList.add('page-scroll-on');
+    var rail = document.createElement('div');
+    rail.className = 'page-scroll';
+    rail.setAttribute('aria-hidden', 'true');
+    var thumb = document.createElement('div');
+    thumb.className = 'page-scroll-thumb';
+    rail.appendChild(thumb);
+    document.body.appendChild(rail);
+
+    var hideTimer = 0;
+    var dragging = false;
+    var hovering = false;
+    var startY = 0;
+    var startScroll = 0;
+    var thumbH = 0;
+    var railH = 0;
+    var max = 0;
+    var queued = false;
+
+    function locked() {
+      return getComputedStyle(root).overflowY === 'hidden';
+    }
+    function measure() {
+      var view = root.clientHeight;
+      max = Math.max(0, root.scrollHeight - view);
+      railH = rail.clientHeight;
+      thumbH = max > 0 ? Math.max(44, Math.round((railH * view) / root.scrollHeight)) : 0;
+      thumb.style.height = thumbH + 'px';
+      rail.classList.toggle('none', max < 2 || locked());
+    }
+    function place() {
+      queued = false;
+      if (!max) return;
+      var y = (window.scrollY / max) * (railH - thumbH);
+      thumb.style.transform = 'translateY(' + Math.round(Math.min(railH - thumbH, Math.max(0, y))) + 'px)';
+    }
+    function queue() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(place);
+    }
+    function show() {
+      rail.classList.add('on');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () {
+        if (!dragging && !hovering) rail.classList.remove('on');
+      }, 1100);
+    }
+
+    window.addEventListener(
+      'scroll',
+      function () {
+        queue();
+        show();
+      },
+      { passive: true },
+    );
+    window.addEventListener('resize', function () {
+      measure();
+      queue();
+    });
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(function () {
+        measure();
+        queue();
+      }).observe(document.body);
+    }
+    // Une fenêtre ouverte bloque la page (html:has(dialog[open])) : la barre se retire pendant ce temps.
+    new MutationObserver(function () {
+      measure();
+    }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
+
+    // La souris près du bord droit fait revenir la barre.
+    document.addEventListener(
+      'mousemove',
+      function (event) {
+        if (window.innerWidth - event.clientX < 28 && max > 0) show();
+      },
+      { passive: true },
+    );
+    rail.addEventListener('mouseenter', function () {
+      hovering = true;
+      show();
+    });
+    rail.addEventListener('mouseleave', function () {
+      hovering = false;
+      show();
+    });
+
+    thumb.addEventListener('pointerdown', function (event) {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      dragging = true;
+      startY = event.clientY;
+      startScroll = window.scrollY;
+      rail.classList.add('drag');
+      thumb.setPointerCapture(event.pointerId);
+    });
+    thumb.addEventListener('pointermove', function (event) {
+      if (!dragging) return;
+      var ratio = max / Math.max(1, railH - thumbH);
+      window.scrollTo({ top: startScroll + (event.clientY - startY) * ratio, behavior: 'instant' });
+    });
+    function stop() {
+      if (!dragging) return;
+      dragging = false;
+      rail.classList.remove('drag');
+      show();
+    }
+    thumb.addEventListener('pointerup', stop);
+    thumb.addEventListener('pointercancel', stop);
+    // Un clic sur le rail, au-dessus ou au-dessous de la barre : un écran plus haut ou plus bas.
+    rail.addEventListener('pointerdown', function (event) {
+      if (event.target !== rail || event.button !== 0) return;
+      var top = thumb.getBoundingClientRect().top;
+      var page = root.clientHeight * 0.9;
+      window.scrollBy({ top: event.clientY < top ? -page : page, behavior: still ? 'auto' : 'smooth' });
+    });
+
+    measure();
+    place();
   })();
 
   // Le script est allé jusqu'au bout : le filet de sécurité du <head> ne retirera pas « js ».
