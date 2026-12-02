@@ -8832,11 +8832,105 @@ body.company {
   line-height: 1.55;
 }
 
-/* La fenêtre « Noter » : une phrase sous l'adresse e-mail. */
+/* La fenêtre « Noter », compacte (2 décembre 2026) : elle tient sans défiler sur un écran de 1 280 × 650 et sur
+   téléphone ; sa barre de défilement est masquée (elle ne sert qu'aux très petits écrans). Seule cette fenêtre change :
+   celle des témoignages garde ses tailles. */
+.rate-dialog {
+  width: min(460px, calc(100vw - 24px));
+  scrollbar-width: none;
+}
+.rate-dialog::-webkit-scrollbar {
+  display: none;
+}
+.rate-dialog .testi-form-head {
+  padding: 14px 16px 14px 20px;
+}
+.rate-dialog .testi-form-head h2 {
+  font-size: 19px;
+}
+.rate-dialog .testi-close {
+  width: 36px;
+  height: 36px;
+}
+.rate-dialog .testi-form-body {
+  gap: 12px;
+  padding: 16px 20px 18px;
+}
+.rate-dialog .testi-stars-row {
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.rate-dialog .testi-stars-row label {
+  width: 38px;
+  height: 38px;
+}
+.rate-dialog .testi-stars-row label .one-icon {
+  width: 28px;
+  height: 28px;
+}
+/* Le visage du badge, qui suit la note choisie. */
+.rate-pick-face {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin-right: 10px;
+}
+.testi-stars-row[data-value='1'] .rate-pick-face [data-face='1'],
+.testi-stars-row[data-value='2'] .rate-pick-face [data-face='2'],
+.testi-stars-row[data-value='3'] .rate-pick-face [data-face='3'],
+.testi-stars-row[data-value='4'] .rate-pick-face [data-face='4'],
+.testi-stars-row[data-value='5'] .rate-pick-face [data-face='5'] {
+  display: block;
+}
+.rate-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.rate-dialog .testi-form label {
+  gap: 5px;
+  font-size: 12.5px;
+}
+.rate-dialog .testi-form input[type='text'],
+.rate-dialog .testi-form input[type='email'],
+.rate-dialog .testi-form textarea {
+  padding: 10px 13px;
+}
+.rate-dialog .testi-form textarea {
+  min-height: 0;
+}
+.rate-dialog .testi-form .testi-consent {
+  font-size: 12.5px;
+}
+.rate-dialog .testi-consent input {
+  width: 18px;
+  height: 18px;
+}
+.rate-dialog .testi-done {
+  padding: 22px 20px 24px;
+}
+.rate-dialog .testi-done-illu {
+  width: 96px;
+}
+.rate-dialog .testi-done h2 {
+  font-size: 24px;
+}
 .rate-hint {
   margin: -6px 0 0;
   color: var(--ink-3);
-  font-size: 12.5px;
+  font-size: 12px;
+}
+/* Sur téléphone, la ligne qui nomme le service ou le projet noté reste visible (celle des témoignages se cache). */
+@media (max-width: 560px) {
+  .rate-dialog .testi-form-head p {
+    display: block;
+  }
+}
+@media (max-width: 420px) {
+  .rate-fields {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 760px) {

@@ -2028,7 +2028,7 @@
       target = block.getAttribute('data-rate');
       opener = focusBack;
       var name = nameOf(block);
-      forLine.textContent = t('Pour « ' + name + ' ». Elle sera publiée après relecture par notre équipe.', 'For “' + name + '”. It will be published after our team has read it.');
+      forLine.textContent = t('Pour « ' + name + ' », publiée après relecture.', 'For “' + name + '”, published once read by our team.');
       showError('');
       body.hidden = false;
       done.hidden = true;
