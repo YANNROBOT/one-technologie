@@ -4525,6 +4525,7 @@ main {
 }
 
 .testi-form input[type='text'],
+.testi-form input[type='email'],
 .testi-form textarea {
   width: 100%;
   padding: 13px 15px;
@@ -4541,6 +4542,7 @@ main {
 }
 
 .testi-form input[type='text']:focus,
+.testi-form input[type='email']:focus,
 .testi-form textarea:focus {
   border-color: var(--ink);
   outline: none;
@@ -8707,4 +8709,194 @@ body.company {
   --page-scroll: color-mix(in srgb, var(--ink) 42%, transparent);
   --page-scroll-strong: color-mix(in srgb, var(--ink) 72%, transparent);
   --page-scroll-edge: color-mix(in srgb, var(--page) 60%, transparent);
+}
+
+/* ==========================================================================
+   Notes en étoiles des projets et des services (1er décembre 2026)
+   Un bloc « rate » : la moyenne, cinq étoiles remplies jusqu'à la moyenne (--pct, posé par script.js), le nombre de
+   notes, le bouton « Noter » et les avis publiés. Sur la page d'un projet il est en grand ; dans un service de la page
+   Services, en petit (« rate-mini »), ses avis se dépliant avec « Voir les avis ». La fenêtre reprend celle des
+   témoignages (classes testi-*). Les étoiles sont en jaune, comme celles des avis.
+   ========================================================================== */
+.rate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.rate-sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.rate-avg {
+  font-family: var(--display);
+  font-size: clamp(36px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.rate.empty .rate-avg {
+  display: none;
+}
+.rate-stars {
+  --star: 26px;
+  position: relative;
+  display: inline-flex;
+}
+.rate-stars-off,
+.rate-stars-on {
+  display: flex;
+  gap: 3px;
+}
+.rate-stars svg {
+  flex: none;
+  width: var(--star);
+  height: var(--star);
+}
+.rate-stars-off svg {
+  fill: var(--mist-2);
+}
+.rate-stars-on {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--pct, 0%);
+  overflow: hidden;
+}
+.rate-stars-on svg {
+  fill: #fab005;
+}
+.rate-count {
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.rate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.rate-more {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 600 13px var(--body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.rate-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+  width: 100%;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rate-item {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--page);
+}
+.rate-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+}
+.rate-item-head b {
+  font-family: var(--display);
+  font-size: 15px;
+}
+.rate-item-head small {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.rate-item-stars {
+  display: inline-flex;
+  gap: 2px;
+}
+.rate-item-stars svg {
+  width: 15px;
+  height: 15px;
+  fill: var(--mist-2);
+}
+.rate-item-stars .on svg {
+  fill: #fab005;
+}
+.rate-item-text {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Dans un service de la page Services : une ligne fine sous le texte, avant le bouton de devis. */
+.rate-mini {
+  gap: 12px 16px;
+  margin: 4px 0 18px;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+.rate-mini .rate-avg {
+  font-size: 22px;
+}
+.rate-mini .rate-stars {
+  --star: 18px;
+}
+.rate-mini .rate-open {
+  min-height: 0;
+  padding: 7px 14px;
+  font-size: 13px;
+}
+.rate-mini .rate-item {
+  background: var(--card);
+}
+
+/* La fenêtre « Noter » : une phrase sous l'adresse e-mail. */
+.rate-hint {
+  margin: -6px 0 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+@media (max-width: 760px) {
+  .rate {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .rate-mini {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Dans un service, la liste des avis ne prend pas le dessin de la liste des prestations (puces, traits, colonne). */
+.svc .rate-list {
+  display: grid;
+  flex: none;
+  gap: 10px;
+}
+.svc .rate-item {
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.svc .rate-item::before {
+  content: none;
 }

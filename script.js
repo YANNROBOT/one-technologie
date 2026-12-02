@@ -1858,6 +1858,214 @@
     });
   })();
 
+  // ---------- Notes en étoiles des projets et des services (1er décembre 2026) ----------
+  // Chaque bloc [data-rate] (page d'un projet, services de la page Services) montre la moyenne, le nombre de notes et
+  // les avis publiés, lus sur le serveur. Le bouton « Noter » ouvre la fenêtre [data-rate-dialog] : la note part au
+  // serveur et n'apparaît qu'après validation dans l'Espace One Technologie.
+  (function () {
+    var blocks = [].slice.call(document.querySelectorAll('[data-rate]'));
+    var dialog = document.querySelector('[data-rate-dialog]');
+    if (!blocks.length || !dialog || !config.ratingsUrl) return;
+    var t = function (fr, english) {
+      return lang === 'en' ? english : fr;
+    };
+    var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg>';
+    var number = function (value) {
+      var text = value.toFixed(1);
+      return lang === 'en' ? text : text.replace('.', ',');
+    };
+    var day = function (iso) {
+      try {
+        return new Date(iso).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+      } catch (e) {
+        return '';
+      }
+    };
+    var countText = function (n) {
+      return n > 1 ? t(n + ' notes', n + ' ratings') : t('1 note', '1 rating');
+    };
+
+    function review(item) {
+      var li = document.createElement('li');
+      li.className = 'rate-item';
+      var head = document.createElement('p');
+      head.className = 'rate-item-head';
+      var name = document.createElement('b');
+      name.textContent = item.name;
+      var stars = document.createElement('span');
+      stars.className = 'rate-item-stars';
+      stars.setAttribute('aria-label', t(item.rating + ' sur 5', item.rating + ' out of 5'));
+      for (var n = 1; n <= 5; n++) {
+        var star = document.createElement('span');
+        star.innerHTML = STAR;
+        if (n <= item.rating) star.className = 'on';
+        stars.appendChild(star);
+      }
+      var date = document.createElement('small');
+      date.textContent = day(item.createdAt);
+      head.appendChild(name);
+      head.appendChild(stars);
+      head.appendChild(date);
+      li.appendChild(head);
+      if (item.text) {
+        var text = document.createElement('p');
+        text.className = 'rate-item-text';
+        text.textContent = item.text;
+        li.appendChild(text);
+      }
+      return li;
+    }
+
+    function fill(block, summary) {
+      var avg = block.querySelector('[data-rate-avg]');
+      var stars = block.querySelector('[data-rate-stars]');
+      var count = block.querySelector('[data-rate-count]');
+      var list = block.querySelector('[data-rate-list]');
+      var more = block.querySelector('[data-rate-more]');
+      var sum = block.querySelector('.rate-sum');
+      if (!summary || !summary.count) {
+        block.classList.add('empty');
+        stars.style.setProperty('--pct', '0%');
+        return;
+      }
+      block.classList.remove('empty');
+      avg.textContent = number(summary.average);
+      stars.style.setProperty('--pct', (summary.average / 5) * 100 + '%');
+      count.textContent = countText(summary.count);
+      sum.setAttribute('role', 'img');
+      sum.setAttribute('aria-label', t('Note moyenne : ' + number(summary.average) + ' sur 5, ' + countText(summary.count), 'Average rating: ' + number(summary.average) + ' out of 5, ' + countText(summary.count)));
+      list.innerHTML = '';
+      summary.reviews.forEach(function (item) {
+        list.appendChild(review(item));
+      });
+      // Page d'un projet : les avis sont affichés ; page Services : ils se déplient avec « Voir les avis ».
+      if (!more) {
+        list.hidden = false;
+        return;
+      }
+      more.hidden = false;
+      var label = function (open) {
+        more.textContent = open ? t('Masquer les avis', 'Hide the reviews') : t('Voir les avis', 'See the reviews') + ' (' + summary.count + ')';
+        more.setAttribute('aria-expanded', String(open));
+      };
+      label(false);
+      more.onclick = function () {
+        list.hidden = !list.hidden;
+        label(!list.hidden);
+      };
+    }
+
+    fetch(config.ratingsUrl)
+      .then(function (response) {
+        return response.ok ? response.json() : [];
+      })
+      .then(function (summaries) {
+        var byTarget = {};
+        (summaries || []).forEach(function (s) {
+          byTarget[s.target] = s;
+        });
+        blocks.forEach(function (block) {
+          fill(block, byTarget[block.getAttribute('data-rate')]);
+        });
+      })
+      .catch(function () {
+        blocks.forEach(function (block) {
+          fill(block, null);
+        });
+      });
+
+    // La fenêtre « Noter ».
+    var form = dialog.querySelector('[data-rate-form]');
+    var body = dialog.querySelector('[data-rate-body]');
+    var done = dialog.querySelector('[data-rate-done]');
+    var error = dialog.querySelector('[data-rate-error]');
+    var send = dialog.querySelector('[data-rate-send]');
+    var forLine = dialog.querySelector('[data-rate-for]');
+    var pick = dialog.querySelector('[data-rate-pick]');
+    var target = '';
+    var opener = null;
+    var showError = function (text) {
+      error.textContent = text;
+      error.hidden = !text;
+    };
+    var checked = function () {
+      var input = form.querySelector('input[name="rating"]:checked');
+      return input ? Number(input.value) : 0;
+    };
+    pick.addEventListener('change', function () {
+      pick.setAttribute('data-value', String(checked()));
+    });
+    blocks.forEach(function (block) {
+      var button = block.querySelector('[data-rate-open]');
+      button.addEventListener('click', function () {
+        target = block.getAttribute('data-rate');
+        opener = button;
+        var name = lang === 'en' ? block.getAttribute('data-rate-name-en') : block.getAttribute('data-rate-name');
+        forLine.textContent = t('Pour « ' + name + ' ». Elle sera publiée après relecture par notre équipe.', 'For “' + name + '”. It will be published after our team has read it.');
+        showError('');
+        body.hidden = false;
+        done.hidden = true;
+        dialog.showModal();
+      });
+    });
+    [].forEach.call(dialog.querySelectorAll('[data-rate-close]'), function (button) {
+      button.addEventListener('click', function () {
+        dialog.close();
+      });
+    });
+    dialog.addEventListener('close', function () {
+      if (opener) opener.focus();
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var data = new FormData(form);
+      var v = {
+        target: target,
+        name: String(data.get('name') || '').trim(),
+        email: String(data.get('email') || '').trim(),
+        rating: checked(),
+        text: String(data.get('text') || '').trim(),
+        consent: data.get('consent') === 'on',
+        website: String(data.get('website') || ''),
+        lang: lang,
+      };
+      if (!v.rating) return showError(t('Choisissez une note.', 'Choose a rating.'));
+      if (!v.name) return showError(t('Indiquez votre nom.', 'Please enter your name.'));
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return showError(t('Indiquez une adresse e-mail complète.', 'Please enter a complete e-mail address.'));
+      if (!v.consent) return showError(t('Cochez la case pour accepter la publication.', 'Tick the box to accept publication.'));
+      showError('');
+      send.disabled = true;
+      send.classList.add('busy');
+      fetch(config.ratingsUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) })
+        .then(function (response) {
+          if (response.ok) return null;
+          return response
+            .json()
+            .catch(function () {
+              return {};
+            })
+            .then(function (answer) {
+              throw new Error((lang === 'fr' && answer && answer.error) || t('Votre note n’a pas pu partir. Réessayez dans quelques instants.', 'Your rating could not be sent. Try again in a moment.'));
+            });
+        })
+        .then(function () {
+          form.reset();
+          pick.setAttribute('data-value', String(checked()));
+          body.hidden = true;
+          done.hidden = false;
+          done.focus();
+        })
+        .catch(function (problem) {
+          showError(problem instanceof TypeError ? t('Pas de connexion internet. Vérifiez votre réseau, puis réessayez.', 'No internet connection. Check your network, then try again.') : problem.message);
+        })
+        .then(function () {
+          send.disabled = false;
+          send.classList.remove('busy');
+        });
+    });
+  })();
+
   // ---------- Barre de défilement du site (1er décembre 2026) ----------
   // Celle de Windows est masquée (styles « page-scroll ») et remplacée par une barre fine au dessin du site, posée au
   // bord droit. Elle n'apparaît que pendant le défilement, quand la souris s'approche du bord droit ou pendant qu'on la
