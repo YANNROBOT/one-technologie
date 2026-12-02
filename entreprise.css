@@ -8714,9 +8714,9 @@ body.company {
 /* ==========================================================================
    Notes en étoiles des projets et des services (1er décembre 2026)
    Un bloc « rate » : la moyenne, cinq étoiles remplies jusqu'à la moyenne (--pct, posé par script.js), le nombre de
-   notes, le bouton « Noter » et les avis publiés. Sur la page d'un projet il est en grand ; dans un service de la page
-   Services, en petit (« rate-mini »), ses avis se dépliant avec « Voir les avis ». La fenêtre reprend celle des
-   témoignages (classes testi-*). Les étoiles sont en jaune, comme celles des avis.
+   notes, le bouton « Noter » et les avis publiés, sur la page d'un projet. Sur la page Services, chaque service a un
+   badge (« rate-badge », plus bas) qui ouvre la fenêtre « Avis ». Les fenêtres reprennent celles des témoignages
+   (classes testi-*). Les étoiles sont en jaune, comme celles des avis.
    ========================================================================== */
 .rate {
   display: flex;
@@ -8783,16 +8783,6 @@ body.company {
   align-items: center;
   gap: 10px 16px;
 }
-.rate-more {
-  padding: 4px 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font: 600 13px var(--body);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
 .rate-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
@@ -8842,31 +8832,6 @@ body.company {
   line-height: 1.55;
 }
 
-/* Dans un service de la page Services : une ligne fine sous le texte, avant le bouton de devis. */
-.rate-mini {
-  gap: 12px 16px;
-  margin: 4px 0 18px;
-  padding: 14px 0 0;
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  background: none;
-}
-.rate-mini .rate-avg {
-  font-size: 22px;
-}
-.rate-mini .rate-stars {
-  --star: 18px;
-}
-.rate-mini .rate-open {
-  min-height: 0;
-  padding: 7px 14px;
-  font-size: 13px;
-}
-.rate-mini .rate-item {
-  background: var(--card);
-}
-
 /* La fenêtre « Noter » : une phrase sous l'adresse e-mail. */
 .rate-hint {
   margin: -6px 0 0;
@@ -8879,24 +8844,158 @@ body.company {
     align-items: flex-start;
     flex-direction: column;
   }
-  .rate-mini {
-    flex-direction: row;
-    align-items: center;
-  }
 }
 
-/* Dans un service, la liste des avis ne prend pas le dessin de la liste des prestations (puces, traits, colonne). */
-.svc .rate-list {
-  display: grid;
+/* ==========================================================================
+   Badge de note d'un service (2 décembre 2026, proposition B choisie par l'utilisateur)
+   En haut à droite de chaque service de la page Services : une pilule noire penchée, le visage du niveau de la note
+   (data-level, posé par script.js ; ses couleurs sont dans le dessin), un trait, puis les cinq étoiles. À sa droite, un
+   bouton rond « + » ouvre la fenêtre « Noter » ; son nom s'affiche au survol. Badge et bouton prennent la couleur des
+   boutons pleins du site (--btn) : noirs en thème clair, blancs en thème sombre (demandé le 2 décembre 2026).
+   ========================================================================== */
+.rate-badge-row {
+  display: flex;
   flex: none;
+  align-items: center;
   gap: 10px;
 }
-.svc .rate-item {
-  display: block;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  font-size: 14px;
+.rate-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 16px 7px 10px;
+  border: 1px solid color-mix(in srgb, var(--btn-ink) 18%, transparent);
+  border-radius: 12px;
+  background: var(--btn);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.12);
+  transform: skewX(-9deg);
 }
-.svc .rate-item::before {
-  content: none;
+.rate-badge > * {
+  transform: skewX(9deg);
+}
+.rate-plus {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--btn-ink) 18%, transparent);
+  border-radius: 50%;
+  background: var(--btn);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.12);
+  color: var(--btn-ink);
+  cursor: pointer;
+  transition:
+    translate 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.rate-plus-icon {
+  display: grid;
+  line-height: 0;
+  transition: rotate 0.3s ease;
+}
+.rate-plus-icon svg {
+  width: 22px;
+  height: 22px;
+  --icon-tint: currentColor;
+}
+.rate-plus:hover,
+.rate-plus:focus-visible {
+  translate: 0 -2px;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.14);
+}
+.rate-plus:hover .rate-plus-icon,
+.rate-plus:focus-visible .rate-plus-icon {
+  rotate: 90deg;
+}
+.rate-plus:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+/* Son nom, dans une bulle sous le bouton, au survol ou au clavier. */
+.rate-plus-label {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: -4px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--btn);
+  color: var(--btn-ink);
+  font: 600 12.5px var(--body);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 -4px;
+  transition:
+    opacity 0.2s ease,
+    translate 0.2s ease;
+}
+.rate-plus:hover .rate-plus-label,
+.rate-plus:focus-visible .rate-plus-label {
+  opacity: 1;
+  translate: 0 0;
+}
+.rate-emo {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+.rate-face {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+.rate-badge-row[data-level='0'] [data-face='0'],
+.rate-badge-row[data-level='1'] [data-face='1'],
+.rate-badge-row[data-level='2'] [data-face='2'],
+.rate-badge-row[data-level='3'] [data-face='3'],
+.rate-badge-row[data-level='4'] [data-face='4'],
+.rate-badge-row[data-level='5'] [data-face='5'] {
+  display: block;
+}
+.rate-sep {
+  width: 1px;
+  align-self: stretch;
+  background: color-mix(in srgb, var(--btn-ink) 22%, transparent);
+}
+.rate-badge .rate-stars {
+  --star: 19px;
+}
+.rate-badge .rate-stars-off svg {
+  fill: color-mix(in srgb, var(--btn-ink) 28%, var(--btn));
+}
+@media (max-width: 420px) {
+  .rate-badge {
+    gap: 9px;
+    padding: 6px 12px 6px 8px;
+  }
+  .rate-emo {
+    width: 32px;
+    height: 32px;
+  }
+  .rate-badge .rate-stars {
+    --star: 15px;
+  }
+  .rate-badge-row {
+    gap: 8px;
+  }
+  .rate-plus {
+    width: 40px;
+    height: 40px;
+  }
+  .rate-badge .rate-stars-off,
+  .rate-badge .rate-stars-on {
+    gap: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rate-plus,
+  .rate-plus-icon,
+  .rate-plus-label {
+    transition: none;
+  }
 }

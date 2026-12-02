@@ -949,16 +949,39 @@
       empty.hidden = true;
       show(0);
     };
-    fetch(config.testimonialsUrl)
-      .then(function (response) {
-        return response.ok ? response.json() : [];
-      })
-      .then(function (list) {
-        if (Array.isArray(list)) render(list);
-      })
-      .catch(function () {
-        // Sans connexion au serveur, la section garde son message d'attente.
+    // Les témoignages, puis les avis écrits laissés avec une note sur un projet ou un service (titrés « Avis sur … »),
+    // du plus récent au plus ancien. Sans connexion au serveur, la section garde son message d'attente.
+    var getList = function (url) {
+      if (!url) return Promise.resolve([]);
+      return fetch(url)
+        .then(function (response) {
+          return response.ok ? response.json() : [];
+        })
+        .catch(function () {
+          return [];
+        });
+    };
+    var rateNames = {};
+    try {
+      rateNames = JSON.parse(section.getAttribute('data-rate-names') || '{}');
+    } catch (e) {
+      rateNames = {};
+    }
+    Promise.all([getList(config.testimonialsUrl), getList(config.ratingsUrl)]).then(function (lists) {
+      var all = Array.isArray(lists[0]) ? lists[0].slice() : [];
+      (Array.isArray(lists[1]) ? lists[1] : []).forEach(function (summary) {
+        var names = summary && rateNames[summary.target];
+        if (!names || !Array.isArray(summary.reviews)) return;
+        summary.reviews.forEach(function (review) {
+          if (!review || !review.text) return;
+          all.push({ name: review.name, rating: review.rating, text: review.text, createdAt: review.createdAt, role: t('Avis sur « ' + names[0] + ' »', 'Review of “' + names[1] + '”') });
+        });
       });
+      all.sort(function (a, b) {
+        return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+      });
+      render(all);
+    });
 
     // ----- La fenêtre « Ajouter un témoignage » -----
     var dialog = document.querySelector('[data-testi-dialog]');
@@ -1859,9 +1882,10 @@
   })();
 
   // ---------- Notes en étoiles des projets et des services (1er décembre 2026) ----------
-  // Chaque bloc [data-rate] (page d'un projet, services de la page Services) montre la moyenne, le nombre de notes et
-  // les avis publiés, lus sur le serveur. Le bouton « Noter » ouvre la fenêtre [data-rate-dialog] : la note part au
-  // serveur et n'apparaît qu'après validation dans l'Espace One Technologie.
+  // Le bloc [data-rate] d'un projet montre la moyenne, le nombre de notes et les avis publiés, lus sur le serveur. Sur
+  // la page Services, chaque service a un badge [data-rate-badge] (visage selon la note, étoiles) et un bouton rond « + »
+  // ; ses avis écrits s'affichent parmi les témoignages (page Réalisations). « Noter » ou « + » ouvre la fenêtre
+  // [data-rate-dialog] : la note part au serveur et n'apparaît qu'après validation dans l'Espace One Technologie.
   (function () {
     var blocks = [].slice.call(document.querySelectorAll('[data-rate]'));
     var dialog = document.querySelector('[data-rate-dialog]');
@@ -1916,12 +1940,32 @@
       return li;
     }
 
+    // Le visage du badge : 0 pas encore de note, puis de 1 (déçu, moins de 1,5) à 5 (ravi, 4,5 et plus).
+    var level = function (summary) {
+      if (!summary || !summary.count) return 0;
+      var a = summary.average;
+      return a < 1.5 ? 1 : a < 2.5 ? 2 : a < 3.5 ? 3 : a < 4.5 ? 4 : 5;
+    };
+    var nameOf = function (block) {
+      return lang === 'en' ? block.getAttribute('data-rate-name-en') : block.getAttribute('data-rate-name');
+    };
+    var summaryText = function (summary) {
+      return t('Note moyenne : ' + number(summary.average) + ' sur 5, ' + countText(summary.count), 'Average rating: ' + number(summary.average) + ' out of 5, ' + countText(summary.count));
+    };
+    var summaries = {};
+
+    function fillBadge(row, summary) {
+      row.setAttribute('data-level', String(level(summary)));
+      row.querySelector('[data-rate-stars]').style.setProperty('--pct', summary && summary.count ? (summary.average / 5) * 100 + '%' : '0%');
+      row.querySelector('.rate-badge').setAttribute('aria-label', summary && summary.count ? summaryText(summary) : t('Pas encore de note', 'No ratings yet'));
+    }
+
     function fill(block, summary) {
+      if (block.hasAttribute('data-rate-badge')) return fillBadge(block, summary);
       var avg = block.querySelector('[data-rate-avg]');
       var stars = block.querySelector('[data-rate-stars]');
       var count = block.querySelector('[data-rate-count]');
       var list = block.querySelector('[data-rate-list]');
-      var more = block.querySelector('[data-rate-more]');
       var sum = block.querySelector('.rate-sum');
       if (!summary || !summary.count) {
         block.classList.add('empty');
@@ -1933,39 +1977,24 @@
       stars.style.setProperty('--pct', (summary.average / 5) * 100 + '%');
       count.textContent = countText(summary.count);
       sum.setAttribute('role', 'img');
-      sum.setAttribute('aria-label', t('Note moyenne : ' + number(summary.average) + ' sur 5, ' + countText(summary.count), 'Average rating: ' + number(summary.average) + ' out of 5, ' + countText(summary.count)));
+      sum.setAttribute('aria-label', summaryText(summary));
       list.innerHTML = '';
       summary.reviews.forEach(function (item) {
         list.appendChild(review(item));
       });
-      // Page d'un projet : les avis sont affichés ; page Services : ils se déplient avec « Voir les avis ».
-      if (!more) {
-        list.hidden = false;
-        return;
-      }
-      more.hidden = false;
-      var label = function (open) {
-        more.textContent = open ? t('Masquer les avis', 'Hide the reviews') : t('Voir les avis', 'See the reviews') + ' (' + summary.count + ')';
-        more.setAttribute('aria-expanded', String(open));
-      };
-      label(false);
-      more.onclick = function () {
-        list.hidden = !list.hidden;
-        label(!list.hidden);
-      };
+      list.hidden = false;
     }
 
     fetch(config.ratingsUrl)
       .then(function (response) {
         return response.ok ? response.json() : [];
       })
-      .then(function (summaries) {
-        var byTarget = {};
-        (summaries || []).forEach(function (s) {
-          byTarget[s.target] = s;
+      .then(function (list) {
+        (list || []).forEach(function (s) {
+          summaries[s.target] = s;
         });
         blocks.forEach(function (block) {
-          fill(block, byTarget[block.getAttribute('data-rate')]);
+          fill(block, summaries[block.getAttribute('data-rate')]);
         });
       })
       .catch(function () {
@@ -1995,19 +2024,24 @@
     pick.addEventListener('change', function () {
       pick.setAttribute('data-value', String(checked()));
     });
+    function openRate(block, focusBack) {
+      target = block.getAttribute('data-rate');
+      opener = focusBack;
+      var name = nameOf(block);
+      forLine.textContent = t('Pour « ' + name + ' ». Elle sera publiée après relecture par notre équipe.', 'For “' + name + '”. It will be published after our team has read it.');
+      showError('');
+      body.hidden = false;
+      done.hidden = true;
+      dialog.showModal();
+    }
     blocks.forEach(function (block) {
       var button = block.querySelector('[data-rate-open]');
-      button.addEventListener('click', function () {
-        target = block.getAttribute('data-rate');
-        opener = button;
-        var name = lang === 'en' ? block.getAttribute('data-rate-name-en') : block.getAttribute('data-rate-name');
-        forLine.textContent = t('Pour « ' + name + ' ». Elle sera publiée après relecture par notre équipe.', 'For “' + name + '”. It will be published after our team has read it.');
-        showError('');
-        body.hidden = false;
-        done.hidden = true;
-        dialog.showModal();
-      });
+      if (button)
+        button.addEventListener('click', function () {
+          openRate(block, button);
+        });
     });
+
     [].forEach.call(dialog.querySelectorAll('[data-rate-close]'), function (button) {
       button.addEventListener('click', function () {
         dialog.close();
