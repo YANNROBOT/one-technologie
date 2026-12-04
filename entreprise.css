@@ -6820,15 +6820,27 @@ body.company .top .pill-btn.edu-pill .arrow {
   /* Fond plein : le trait passe derrière le cercle au lieu de se voir au travers. */
   background: var(--glass-bg), var(--card);
 }
-.frise-illu::after {
-  content: '';
+/* L'anneau qui entoure l'étape : un cercle SVG tracé jusqu'à --r, montré seulement pendant l'histoire (classe « pin »).
+   Il était d'abord fait d'un masque CSS : certains téléphones Android dessinaient alors toute l'étape en rayures
+   (signalé le 4 décembre 2026). Pas de masque dans cette section. */
+.frise-ring {
+  display: none;
+}
+.frise-section.pin .frise-ring {
   position: absolute;
   inset: -6px;
-  border-radius: 50%;
-  background: conic-gradient(from 270deg, var(--ink) calc(var(--r, 0) * 360deg), transparent 0);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  display: block;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  overflow: visible;
+  rotate: 180deg;
   pointer-events: none;
+}
+.frise-ring circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-dasharray: var(--r, 0) 2;
 }
 .js .frise-section.pin .frise-step.reveal {
   opacity: var(--a, 0);
