@@ -9105,3 +9105,82 @@ body.company {
     transition: none;
   }
 }
+
+/* ---------- Hors connexion (4 décembre 2026) ----------
+   La pilule « Pas de connexion · Jouer à Opération Couronne », posée par script.js quand la connexion coupe et retirée
+   dès qu'elle revient. Un seul élément en verre ; elle glisse en place, sauf si le système demande moins d'animations. */
+.offline-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 40;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  translate: -50% 0;
+}
+.offline-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px 11px 14px;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  background-color: var(--glass-solid);
+  box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .offline-pill {
+    background-color: transparent;
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+  }
+}
+.offline-pill:hover {
+  background-color: var(--glass-flat);
+}
+.offline-pill:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.offline-pill svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.offline-pill svg circle {
+  fill: currentColor;
+  stroke: none;
+}
+@media (max-width: 760px) {
+  /* Au-dessus du bouton WhatsApp, qui occupe le coin en bas à droite. */
+  .offline-wrap {
+    bottom: calc(max(18px, env(safe-area-inset-bottom)) + 62px);
+  }
+  .offline-pill {
+    padding: 10px 16px 10px 12px;
+    font-size: 13px;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .offline-wrap {
+    animation: offline-in 420ms var(--ease) both;
+  }
+}
+@keyframes offline-in {
+  from {
+    opacity: 0;
+    translate: -50% 16px;
+  }
+}

@@ -2231,6 +2231,63 @@
     place();
   })();
 
+  // ---------- Hors connexion (4 décembre 2026) ----------
+  // Le service worker ne garde que la page hors connexion et le jeu (apps/jeu/src/sw) : il la montre quand une page
+  // du site ne s'ouvre plus faute de réseau. Pas d'inscription quand le visiteur demande d'économiser ses données.
+  (function () {
+    if (!('serviceWorker' in navigator) || (navigator.connection && navigator.connection.saveData)) return;
+    function inscrire() {
+      navigator.serviceWorker.register((root.getAttribute('data-base') || '') + 'sw.js').catch(function () {});
+    }
+    if (document.readyState === 'complete') inscrire();
+    else window.addEventListener('load', inscrire);
+  })();
+
+  // La pilule « Pas de connexion · Jouer à Opération Couronne » : en bas de la page ouverte quand la connexion coupe,
+  // retirée dès qu'elle revient. Pages de l'entreprise seulement (pas de jeu sur celles de l'Éducation).
+  (function () {
+    if (!document.body.classList.contains('company')) return;
+    var pill = null;
+    var en = root.lang === 'en';
+    // Adresse complète, de la même origine que la page et dans sa langue, aux deux adresses du site. Elle part de la
+    // portée du service worker (là où est sw.js), sinon de data-base ("../" sur une page anglaise) appliqué à
+    // l'adresse de la page, jamais du <base> de la page introuvable (qui pointe vers onetechnologie.com).
+    function adresseJeu() {
+      var sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+      var depart = sw ? new URL('./', sw.scriptURL) : new URL(root.getAttribute('data-base') || './', location.href);
+      return new URL((en ? 'en/' : '') + 'hors-connexion.html', depart).href;
+    }
+    function show() {
+      if (pill) return;
+      // Une zone annoncée par les lecteurs d'écran, qui porte le lien (seul élément en verre).
+      pill = document.createElement('div');
+      pill.className = 'offline-wrap';
+      pill.setAttribute('role', 'status');
+      var link = document.createElement('a');
+      link.className = 'offline-pill';
+      link.href = adresseJeu();
+      link.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M3 3l18 18"/><circle cx="12" cy="19" r="1"/></svg>' +
+        '<span></span>';
+      link.lastChild.textContent = en ? 'No connection · Play Operation Crown' : 'Pas de connexion · Jouer à Opération Couronne';
+      pill.appendChild(link);
+      document.body.appendChild(pill);
+    }
+    function hide() {
+      if (!pill) return;
+      pill.remove();
+      pill = null;
+    }
+    // Seulement si le service worker tient déjà la page : sans lui (première visite, économie de données, navigateur
+    // trop ancien), la page hors connexion ne s'ouvrirait pas. Revérifié à chaque coupure.
+    function offline() {
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) show();
+    }
+    window.addEventListener('offline', offline);
+    window.addEventListener('online', hide);
+    if (navigator.onLine === false) offline();
+  })();
+
   // Le script est allé jusqu'au bout : le filet de sécurité du <head> ne retirera pas « js ».
   root.classList.add('anim-ok');
 })();
