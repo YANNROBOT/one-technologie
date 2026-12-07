@@ -5252,3 +5252,141 @@ body.edu {
 .page-hero .noel-guirlande {
   color: rgba(255, 255, 255, 0.8);
 }
+
+/* Noël, suite (7 décembre 2026) : dans l'appel du bas de page, la neige tombe, une chaussette et des cloches pendent, le
+   sapin et les cadeaux sont posés à son pied (ces deux-là n'avaient pas de style ici : ils laissaient un vide) ; la neige
+   tombe aussi sur la couverture des pages de l'Éducation. */
+.end-cta.noel-host {
+  isolation: isolate;
+  overflow: hidden;
+  margin: calc(-1 * clamp(56px, 7vw, 100px)) calc(-1 * clamp(20px, 4vw, 60px)) 0;
+  padding: clamp(56px, 7vw, 100px) clamp(20px, 4vw, 60px) clamp(70px, 7vw, 100px);
+  border-radius: 32px 32px 0 0;
+}
+
+.end-cta.noel-host + .end-grid {
+  margin-top: clamp(20px, 2.5vw, 36px);
+}
+
+.end-cta.noel-host > :not(.noel-pendu, .noel-sol, .noel-neige) {
+  position: relative;
+  z-index: 2;
+}
+
+.noel-pendu {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  pointer-events: none;
+  animation: noel-balance 4.6s ease-in-out infinite;
+}
+
+.noel-pendu i {
+  width: 2px;
+  height: var(--fil, 40px);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.noel-pendu svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -10%;
+  pointer-events: auto;
+  filter: drop-shadow(1.6px 0 0 #ffffff) drop-shadow(-1.6px 0 0 #ffffff) drop-shadow(0 1.6px 0 #ffffff) drop-shadow(0 -1.6px 0 #ffffff);
+}
+
+.noel-pendu.p3 {
+  left: 9%;
+  width: clamp(52px, 5.6vw, 80px);
+  --fil: 54px;
+  animation-delay: -1.2s;
+}
+
+.noel-pendu.p4 {
+  right: 10%;
+  width: clamp(60px, 6.4vw, 92px);
+  --fil: 30px;
+  animation-delay: -3.1s;
+}
+
+.noel-pendu:has(svg:hover) {
+  animation: noel-tinte 0.8s ease-in-out infinite;
+}
+
+@keyframes noel-tinte {
+  0%,
+  100% {
+    rotate: -12deg;
+  }
+
+  50% {
+    rotate: 12deg;
+  }
+}
+
+.noel-neige {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.page-hero.noel-host > :not(.noel-neige, .noel-guirlande) {
+  position: relative;
+  z-index: 2;
+}
+
+.noel-sol {
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  width: clamp(80px, 9vw, 140px);
+  pointer-events: none;
+}
+
+.noel-sol svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(1.6px 0 0 #ffffff) drop-shadow(-1.6px 0 0 #ffffff) drop-shadow(0 1.6px 0 #ffffff) drop-shadow(0 -1.6px 0 #ffffff);
+}
+
+.noel-sapin {
+  left: clamp(12px, 4vw, 64px);
+}
+
+.noel-cadeaux {
+  right: clamp(12px, 4vw, 64px);
+}
+
+@media (max-width: 760px) {
+  .noel-pendu.p3 {
+    left: 5%;
+    width: 44px;
+    --fil: 26px;
+  }
+
+  .noel-pendu.p4 {
+    display: none;
+  }
+
+  .noel-sol {
+    width: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noel-pendu,
+  .noel-pendu:has(svg:hover) {
+    animation: none;
+  }
+}

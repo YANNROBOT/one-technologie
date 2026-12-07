@@ -9541,3 +9541,69 @@ body.company {
     animation: none;
   }
 }
+
+/* Noël, suite (7 décembre 2026) : une chaussette et des cloches pendent dans l'appel du bas de page, la neige y tombe ;
+   au survol, une décoration suspendue tinte (elle se balance plus vite). */
+.end-cta > .noel-pendu i,
+.on-dark .noel-pendu i {
+  background: #6c757d;
+}
+
+.noel-pendu.p3 {
+  left: 9%;
+  width: clamp(52px, 5.6vw, 80px);
+  --fil: 54px;
+  animation-delay: -1.2s;
+}
+
+.noel-pendu.p4 {
+  right: 10%;
+  width: clamp(60px, 6.4vw, 92px);
+  --fil: 30px;
+  animation-delay: -3.1s;
+}
+
+.end-cta > .noel-pendu svg {
+  filter: drop-shadow(1.6px 0 0 #f4f4f4) drop-shadow(-1.6px 0 0 #f4f4f4) drop-shadow(0 1.6px 0 #f4f4f4) drop-shadow(0 -1.6px 0 #f4f4f4);
+}
+
+.end-cta > .noel-neige {
+  color: #f1f3f5;
+}
+
+.noel-pendu svg {
+  pointer-events: auto;
+}
+
+.noel-pendu:has(svg:hover) {
+  animation: noel-tinte 0.8s ease-in-out infinite;
+}
+
+@keyframes noel-tinte {
+  0%,
+  100% {
+    rotate: -12deg;
+  }
+
+  50% {
+    rotate: 12deg;
+  }
+}
+
+@media (max-width: 760px) {
+  .noel-pendu.p3 {
+    left: 5%;
+    width: 44px;
+    --fil: 26px;
+  }
+
+  .noel-pendu.p4 {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noel-pendu:has(svg:hover) {
+    animation: none;
+  }
+}

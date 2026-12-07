@@ -2291,7 +2291,8 @@
   // ---------- Noël ----------
   // Pendant les fêtes (classe « noel » posée dans le <head>, du 1er décembre au 6 janvier), les décorations sont posées
   // dans la page : guirlande lumineuse en haut de la première section, boules et neige sur la couverture de l'accueil,
-  // sapin et cadeaux au pied de l'appel du bas de page, message dans le pied de page, et un élément de Noël dans le coin
+  // neige, chaussette et cloches suspendues dans l'appel du bas de page, sapin et cadeaux à son pied, neige sur la
+  // couverture des pages de l'Éducation, message dans le pied de page, et un élément de Noël dans le coin
   // de chaque bloc (modèles dans le <template id="noel">, fabriqué par construire.mjs).
   (function () {
     var modele = document.getElementById('noel');
@@ -2303,11 +2304,21 @@
     if (premiere) guirlande(premiere);
     var couverture = document.querySelector('.hero-platine');
     if (couverture) {
-      deco.querySelectorAll('.noel-pendu').forEach(function (b) { couverture.appendChild(b); });
+      deco.querySelectorAll('.noel-pendu.p1, .noel-pendu.p2').forEach(function (b) { couverture.appendChild(b); });
       if (!still) neige(couverture);
     }
     var appel = document.querySelector('.end-cta');
-    if (appel) deco.querySelectorAll('.noel-sol').forEach(function (d) { appel.appendChild(d); });
+    if (appel) {
+      appel.classList.add('noel-host');
+      deco.querySelectorAll('.noel-sol, .noel-pendu.p3, .noel-pendu.p4').forEach(function (d) { appel.appendChild(d); });
+      if (!still) neige(appel);
+    }
+    // La couverture de la page Éducation (bleue) a sa neige.
+    var couvEdu = document.body.classList.contains('edu') && document.querySelector('main > .page-hero');
+    if (couvEdu && !still) {
+      couvEdu.classList.add('noel-host');
+      neige(couvEdu);
+    }
     var message = deco.querySelector('.noel-msg');
     var bas = document.querySelector('.end-bottom');
     if (message && bas) bas.parentNode.insertBefore(message, bas);
