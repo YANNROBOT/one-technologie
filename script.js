@@ -2288,6 +2288,121 @@
     if (navigator.onLine === false) offline();
   })();
 
+  // ---------- Noël ----------
+  // Pendant les fêtes (classe « noel » posée dans le <head>, du 1er décembre au 6 janvier), les décorations du
+  // <template id="noel"> sont posées dans la page : guirlande en haut de la première section, boules et neige sur la
+  // couverture de l'accueil, sapin et cadeaux au pied de l'appel du bas de page, message dans le pied de page.
+  (function () {
+    var modele = document.getElementById('noel');
+    if (!root.classList.contains('noel') || !modele || !modele.content) return;
+    var deco = modele.content;
+    var premiere = !document.body.classList.contains('bare') && document.querySelector('main > :first-child');
+    var guirlande = deco.querySelector('.noel-guirlande');
+    if (premiere && guirlande) {
+      premiere.classList.add('noel-host');
+      premiere.insertBefore(guirlande, premiere.firstChild);
+    }
+    var couverture = document.querySelector('.hero-platine');
+    if (couverture) {
+      deco.querySelectorAll('.noel-pendu').forEach(function (b) { couverture.appendChild(b); });
+      if (!still) neige(couverture);
+    }
+    var appel = document.querySelector('.end-cta');
+    if (appel) deco.querySelectorAll('.noel-sol').forEach(function (d) { appel.appendChild(d); });
+    var message = deco.querySelector('.noel-msg');
+    var bas = document.querySelector('.end-bottom');
+    if (message && bas) bas.parentNode.insertBefore(message, bas);
+
+    // La neige : quelques flocons dessinés sur un canevas, arrêtés hors de l'écran et quand la page est cachée.
+    function neige(zone) {
+      var toile = document.createElement('canvas');
+      toile.className = 'noel-neige';
+      toile.setAttribute('aria-hidden', 'true');
+      zone.appendChild(toile);
+      var ctx = toile.getContext('2d');
+      if (!ctx) return;
+      var nombre = matchMedia('(max-width: 760px)').matches ? 24 : 60;
+      var flocons = [];
+      var w = 0, h = 0, teinte = '#fff', image = 0, avant = 0, visible = true;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      function mesure() {
+        var r = toile.getBoundingClientRect();
+        w = r.width;
+        h = r.height;
+        toile.width = Math.round(w * dpr);
+        toile.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        teinte = getComputedStyle(toile).color;
+      }
+      function flocon(enHaut) {
+        return { x: Math.random() * w, y: enHaut ? -8 : Math.random() * h, r: 1.2 + Math.random() * 2.6, v: 0.25 + Math.random() * 0.55, p: Math.random() * 6.28, a: 0.35 + Math.random() * 0.5, e: Math.random() < 0.35, t: Math.random() * 1.05 };
+      }
+      mesure();
+      for (var i = 0; i < nombre; i++) flocons.push(flocon(false));
+      function dessine(maintenant) {
+        image = 0;
+        var pas = avant ? Math.min((maintenant - avant) / 16.7, 3) : 1;
+        avant = maintenant;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = ctx.strokeStyle = teinte;
+        ctx.lineWidth = 1.3;
+        ctx.lineCap = 'round';
+        for (var j = 0; j < flocons.length; j++) {
+          var f = flocons[j];
+          f.y += f.v * pas;
+          f.p += 0.012 * pas;
+          f.x += Math.sin(f.p) * 0.35 * pas;
+          if (f.y > h + 6) flocons[j] = f = flocon(true);
+          ctx.globalAlpha = f.a;
+          ctx.beginPath();
+          if (f.e) {
+            // Un vrai flocon : trois traits qui se croisent, qui tournent doucement en tombant.
+            f.t += 0.006 * pas;
+            var l = f.r * 2.4;
+            for (var k = 0; k < 3; k++) {
+              var an = f.t + k * 1.0472;
+              ctx.moveTo(f.x - Math.cos(an) * l, f.y - Math.sin(an) * l);
+              ctx.lineTo(f.x + Math.cos(an) * l, f.y + Math.sin(an) * l);
+            }
+            ctx.stroke();
+          } else {
+            ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+        lance();
+      }
+      function lance() {
+        if (!image && visible && !document.hidden) image = requestAnimationFrame(dessine);
+      }
+      function arrete() {
+        if (image) cancelAnimationFrame(image);
+        image = 0;
+        avant = 0;
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) {
+          visible = e[0].isIntersecting;
+          visible ? lance() : arrete();
+        }).observe(zone);
+      }
+      document.addEventListener('visibilitychange', function () {
+        document.hidden ? arrete() : lance();
+      });
+      var attente = 0;
+      window.addEventListener('resize', function () {
+        clearTimeout(attente);
+        attente = setTimeout(mesure, 150);
+      });
+      // Le thème change : la couleur des flocons suit.
+      new MutationObserver(function () {
+        teinte = getComputedStyle(toile).color;
+      }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+      lance();
+    }
+  })();
+
   // Le script est allé jusqu'au bout : le filet de sécurité du <head> ne retirera pas « js ».
   root.classList.add('anim-ok');
 })();

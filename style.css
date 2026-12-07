@@ -5002,3 +5002,113 @@ body.edu {
   --page-scroll-strong: var(--blue-text);
   --page-scroll-edge: color-mix(in srgb, var(--paper) 60%, transparent);
 }
+
+/* ---------- Noël (du 1er décembre au 6 janvier : classe « noel » posée dans le <head>, décorations posées par script.js) ---------- */
+/* Pour l'Éducation : la guirlande en haut de la première section, le message dans le pied de page, et le bonnet sur le
+   symbole One du bouton « One Technologie ». */
+.noel-bonnet {
+  display: none;
+}
+
+.noel .noel-bonnet {
+  display: inline;
+}
+
+.noel .noel-cache {
+  visibility: hidden;
+}
+
+.noel-host {
+  position: relative;
+}
+
+.noel-guirlande {
+  position: absolute;
+  top: 0;
+  left: 34px;
+  right: 34px;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  height: 36px;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+}
+
+.noel-guirlande svg {
+  flex: none;
+}
+
+.noel-guirlande .nb {
+  animation: noel-lueur 2.4s ease-in-out infinite;
+}
+
+.noel-guirlande .nb2 {
+  animation-delay: -0.8s;
+}
+
+.noel-guirlande .nb3 {
+  animation-delay: -1.6s;
+}
+
+@keyframes noel-lueur {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.noel-msg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 30px auto 6px;
+  padding: 8px 18px 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.noel-msg-ico {
+  flex: none;
+  width: 30px;
+}
+
+.noel-msg-ico svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .noel-guirlande {
+    left: 18px;
+    right: 18px;
+    height: 30px;
+  }
+
+  .noel-guirlande svg {
+    width: 200px;
+    height: 30px;
+  }
+
+  .noel-msg {
+    border-radius: 18px;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noel-guirlande .nb {
+    animation: none;
+  }
+}

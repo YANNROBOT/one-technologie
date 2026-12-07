@@ -9184,3 +9184,221 @@ body.company {
     translate: -50% 16px;
   }
 }
+
+/* ---------- Noël (du 1er décembre au 6 janvier : classe « noel » posée dans le <head>, décorations posées par script.js) ---------- */
+/* Les couleurs des décorations sont dans leurs dessins (site/outils/construire.mjs) : la feuille reste en platine. */
+.noel-bonnet {
+  display: none;
+}
+
+.noel .noel-bonnet {
+  display: inline;
+}
+
+.noel .noel-cache {
+  visibility: hidden;
+}
+
+.noel-host {
+  position: relative;
+}
+
+.noel-guirlande {
+  position: absolute;
+  top: 0;
+  left: clamp(18px, 3vw, 46px);
+  right: clamp(18px, 3vw, 46px);
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  height: 36px;
+  overflow: hidden;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+.noel-guirlande svg {
+  flex: none;
+}
+
+.on-dark .noel-guirlande,
+.dark-section .noel-guirlande {
+  color: #adb5bd;
+}
+
+.noel-guirlande .nb {
+  animation: noel-lueur 2.4s ease-in-out infinite;
+}
+
+.noel-guirlande .nb2 {
+  animation-delay: -0.8s;
+}
+
+.noel-guirlande .nb3 {
+  animation-delay: -1.6s;
+}
+
+@keyframes noel-lueur {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.noel-pendu {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(58px, 6.4vw, 92px);
+  transform-origin: 50% 0;
+  pointer-events: none;
+  animation: noel-balance 4.6s ease-in-out infinite;
+}
+
+.noel-pendu i {
+  width: 2px;
+  height: var(--fil, 60px);
+  background: var(--ink-3);
+}
+
+.noel-pendu svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -10%;
+}
+
+.noel-pendu.p1 {
+  left: 7%;
+  --fil: 78px;
+}
+
+.noel-pendu.p2 {
+  right: 8%;
+  width: clamp(46px, 5vw, 72px);
+  --fil: 40px;
+  animation-delay: -2.3s;
+}
+
+@keyframes noel-balance {
+  0%,
+  100% {
+    rotate: -4deg;
+  }
+  50% {
+    rotate: 4deg;
+  }
+}
+
+.noel-neige {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  color: #868e96;
+  pointer-events: none;
+}
+
+:root[data-theme='dark'] .noel-neige {
+  color: #f1f3f5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .noel-neige {
+    color: #f1f3f5;
+  }
+}
+
+.noel-sol {
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  width: clamp(96px, 11vw, 164px);
+  pointer-events: none;
+}
+
+.noel-sol svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(1.6px 0 0 #f4f4f4) drop-shadow(-1.6px 0 0 #f4f4f4) drop-shadow(0 1.6px 0 #f4f4f4) drop-shadow(0 -1.6px 0 #f4f4f4);
+}
+
+.noel-sapin {
+  left: clamp(12px, 4vw, 64px);
+}
+
+.noel-cadeaux {
+  right: clamp(12px, 4vw, 64px);
+}
+
+.noel-msg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 30px auto 6px;
+  padding: 8px 18px 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.noel-msg-ico {
+  flex: none;
+  width: 30px;
+}
+
+.noel-msg-ico svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .noel-guirlande {
+    height: 30px;
+  }
+
+  .noel-guirlande svg {
+    width: 200px;
+    height: 30px;
+  }
+
+  .noel-pendu.p1 {
+    left: 4%;
+    --fil: 40px;
+  }
+
+  .noel-pendu.p2 {
+    display: none;
+  }
+
+  .noel-sol {
+    width: 64px;
+  }
+
+  .noel-msg {
+    border-radius: 18px;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noel-guirlande .nb,
+  .noel-pendu {
+    animation: none;
+  }
+}

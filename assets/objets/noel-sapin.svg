@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Un sapin de Noël en pot, décoré de boules et d'une étoile.">
+  <title>Sapin de Noël — One Technologie</title>
+
+  <g class="a-float" transform="rotate(-3 100 110)">
+    <g transform="translate(6 6)" fill="#111111"><path d="M100 30 L66 78 H80 L52 116 H70 L40 156 H160 L130 116 H148 L120 78 H134 Z"/><path d="M78 156 H122 L116 186 H84 Z"/></g>
+    <path d="M78 156 H122 L116 186 H84 Z" fill="#E9B10A" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="74" y="152" width="52" height="12" rx="4" fill="#FBF5E6" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M100 30 L66 78 H80 L52 116 H70 L40 156 H160 L130 116 H148 L120 78 H134 Z" fill="#8A5A12" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M74 98 Q100 108 128 94 M58 136 Q100 150 144 132" fill="none" stroke="#EDE3CF" stroke-width="4" stroke-linecap="round"/>
+    <path d="M74 98 Q100 108 128 94 M58 136 Q100 150 144 132" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1 7"/>
+    <circle cx="88" cy="74" r="6" fill="#E9B10A" stroke="#111111" stroke-width="2.2"/>
+    <circle cx="116" cy="112" r="6.5" fill="#EDE3CF" stroke="#111111" stroke-width="2.2"/>
+    <circle cx="80" cy="118" r="6.5" fill="#FBF5E6" stroke="#111111" stroke-width="2.2"/>
+    <circle cx="110" cy="80" r="5" fill="#EDE3CF" stroke="#111111" stroke-width="2"/>
+    <circle cx="96" cy="140" r="7" fill="#E9B10A" stroke="#111111" stroke-width="2.2"/>
+    <circle cx="130" cy="144" r="6" fill="#FBF5E6" stroke="#111111" stroke-width="2.2"/>
+    <circle cx="66" cy="146" r="5.5" fill="#EDE3CF" stroke="#111111" stroke-width="2"/>
+    <circle cx="86" cy="73" r="1.8" fill="#FFFFFF"/><circle cx="94" cy="138" r="2" fill="#FFFFFF"/>
+  </g>
+  <g class="a-pop">
+    <g transform="translate(6 6)" fill="#111111"><path d="M100.0 9.0 L104.4 19.9 L116.2 20.7 L107.1 28.3 L110.0 39.8 L100.0 33.5 L90.0 39.8 L92.9 28.3 L83.8 20.7 L95.6 19.9 Z"/></g>
+    <path d="M100.0 9.0 L104.4 19.9 L116.2 20.7 L107.1 28.3 L110.0 39.8 L100.0 33.5 L90.0 39.8 L92.9 28.3 L83.8 20.7 L95.6 19.9 Z" fill="#EDE3CF" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+</svg>
