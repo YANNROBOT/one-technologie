@@ -3414,32 +3414,6 @@ body.edu .logo {
   align-self: flex-start;
 }
 
-/* ---------- Bouton WhatsApp, toujours à portée ---------- */
-.wa-float {
-  position: fixed;
-  right: max(18px, env(safe-area-inset-right));
-  bottom: max(18px, env(safe-area-inset-bottom));
-  z-index: 30;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 18px 12px 14px;
-  border: 1.5px solid #141414;
-  border-radius: 999px;
-  background: var(--marker);
-  color: #141414;
-  font-family: var(--display);
-  font-size: 15.5px;
-  font-weight: 600;
-  text-decoration: none;
-  box-shadow: 3px 4px 0 0 #141414;
-  transition: transform 220ms var(--ease);
-}
-
-.wa-float:hover {
-  transform: translateY(-3px) rotate(-2deg);
-}
-
 /* ---------- Écrans étroits ---------- */
 @media (max-width: 960px) {
   .cover.company,
@@ -3461,14 +3435,6 @@ body.edu .logo {
 @media (max-width: 600px) {
   .form-pair {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .wa-float {
-    padding: 13px;
-  }
-
-  .wa-float span {
-    display: none;
   }
 
   .logo {
