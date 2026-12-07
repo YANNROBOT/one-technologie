@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Une étoile de Noël suspendue.">
+  <title>Étoile — One Technologie</title>
+
+  <g class="a-float">
+    <circle cx="100" cy="22" r="9" fill="none" stroke="#111111" stroke-width="3"/>
+    <g transform="translate(6 6)" fill="#111111"><path d="M100.0 30.0 L118.8 78.1 L170.4 81.1 L130.4 113.9 L143.5 163.9 L100.0 136.0 L56.5 163.9 L69.6 113.9 L29.6 81.1 L81.2 78.1 Z"/></g>
+    <path d="M100.0 30.0 L118.8 78.1 L170.4 81.1 L130.4 113.9 L143.5 163.9 L100.0 136.0 L56.5 163.9 L69.6 113.9 L29.6 81.1 L81.2 78.1 Z" fill="#EDE3CF" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M100.0 62.0 L110.6 89.4 L139.9 91.0 L117.1 109.6 L124.7 138.0 L100.0 122.0 L75.3 138.0 L82.9 109.6 L60.1 91.0 L89.4 89.4 Z" fill="#FBF5E6" stroke="#111111" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M78 70 L88 84" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

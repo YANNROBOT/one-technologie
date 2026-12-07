@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Une chaussette de Noël suspendue.">
+  <title>Chaussette de Noël — One Technologie</title>
+
+  <g class="a-float" transform="rotate(6 100 100)">
+    <path d="M96 40 V22 Q100 14 104 22 V40" fill="none" stroke="#111111" stroke-width="3"/>
+    <g transform="translate(6 6)" fill="#111111"><path d="M74 40 H128 V112 C128 124 136 132 136 146 C136 168 112 178 92 172 L64 162 C46 156 44 134 60 126 L74 118 Z"/></g>
+    <path d="M74 40 H128 V112 C128 124 136 132 136 146 C136 168 112 178 92 172 L64 162 C46 156 44 134 60 126 L74 118 Z" fill="#E9B10A" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M60 126 C46 134 46 156 64 162 L82 168 C74 152 76 136 74 120 Z" fill="#EDE3CF" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M108 90 L112 100 L122 100 L114 106 L117 116 L108 110 L99 116 L102 106 L94 100 L104 100 Z" fill="#FBF5E6" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="66" y="36" width="70" height="26" rx="8" fill="#FBF5E6" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="80" cy="49" r="3" fill="#DDD5CB"/><circle cx="100" cy="47" r="3" fill="#DDD5CB"/><circle cx="120" cy="50" r="3" fill="#DDD5CB"/>
+  </g>
+</svg>

@@ -5491,8 +5491,6 @@ body.company::before {
     border-color 300ms ease;
 }
 
-
-
 /* Le reflet qui suit la souris. */
 .glare-on {
   background:
@@ -7529,7 +7527,6 @@ body.company .client-link:focus-visible span {
   }
 }
 
-
 /* ---------- Barre du haut : de l'air au-dessus, et plus petite encore (16 novembre 2026) ----------
    Demandé par l'utilisateur. La pilule descend de 12 px sous le bord de l'écran ; le logo, les liens et les
    boutons perdent environ un dixième. */
@@ -9203,49 +9200,9 @@ body.company {
   position: relative;
 }
 
-.noel-guirlande {
-  position: absolute;
-  top: 0;
-  left: clamp(18px, 3vw, 46px);
-  right: clamp(18px, 3vw, 46px);
-  z-index: 3;
-  display: flex;
-  justify-content: center;
-  height: 36px;
-  overflow: hidden;
-  color: var(--ink-3);
-  pointer-events: none;
-}
-
-.noel-guirlande svg {
-  flex: none;
-}
-
 .on-dark .noel-guirlande,
 .dark-section .noel-guirlande {
   color: #adb5bd;
-}
-
-.noel-guirlande .nb {
-  animation: noel-lueur 2.4s ease-in-out infinite;
-}
-
-.noel-guirlande .nb2 {
-  animation-delay: -0.8s;
-}
-
-.noel-guirlande .nb3 {
-  animation-delay: -1.6s;
-}
-
-@keyframes noel-lueur {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
 }
 
 .noel-pendu {
@@ -9286,15 +9243,6 @@ body.company {
   animation-delay: -2.3s;
 }
 
-@keyframes noel-balance {
-  0%,
-  100% {
-    rotate: -4deg;
-  }
-  50% {
-    rotate: 4deg;
-  }
-}
 
 .noel-neige {
   position: absolute;
@@ -9368,14 +9316,6 @@ body.company {
 }
 
 @media (max-width: 760px) {
-  .noel-guirlande {
-    height: 30px;
-  }
-
-  .noel-guirlande svg {
-    width: 200px;
-    height: 30px;
-  }
 
   .noel-pendu.p1 {
     left: 4%;
@@ -9396,8 +9336,230 @@ body.company {
   }
 }
 
+/* La guirlande : dessinée par script.js à la largeur exacte du bloc. Jeux de lumière (classe « jeu-… », changée toutes
+   les 6 secondes) : chenillard, alternance, couleurs tour à tour, vague, scintillement, plein feu. Sans mouvement : allumée. */
+.noel-guirlande {
+  position: absolute;
+  top: 2px;
+  left: clamp(16px, 2.2vw, 30px);
+  right: clamp(16px, 2.2vw, 30px);
+  z-index: 3;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+.noel-guirlande svg {
+  display: block;
+  overflow: visible;
+}
+
+.noel-guirlande .halo {
+  opacity: 0.55;
+}
+
+.noel-guirlande .lum,
+.noel-guirlande .halo {
+  animation-iteration-count: infinite;
+}
+
+.jeu-chenille .lum,
+.jeu-chenille .halo {
+  animation-name: noel-chenille;
+  animation-duration: 1.8s;
+  animation-timing-function: linear;
+  animation-delay: calc(var(--i) * 0.09s - 18s);
+}
+
+.jeu-alterne .lum,
+.jeu-alterne .halo {
+  animation-name: noel-alterne;
+  animation-duration: 1s;
+  animation-timing-function: step-end;
+}
+
+.jeu-alterne .nb:nth-of-type(even) .lum,
+.jeu-alterne .nb:nth-of-type(even) .halo {
+  animation-delay: -0.5s;
+}
+
+.jeu-couleurs .lum,
+.jeu-couleurs .halo {
+  animation-name: noel-couleurs;
+  animation-duration: 2.1s;
+  animation-timing-function: ease-in-out;
+  animation-delay: calc(var(--c) * 0.7s - 21s);
+}
+
+.jeu-vague .lum,
+.jeu-vague .halo {
+  animation-name: noel-vague;
+  animation-duration: 2.4s;
+  animation-timing-function: ease-in-out;
+  animation-delay: calc(var(--i) * -0.12s);
+}
+
+.jeu-scintille .lum,
+.jeu-scintille .halo {
+  animation-name: noel-vague;
+  animation-duration: 1.4s;
+  animation-timing-function: ease-in-out;
+  animation-delay: calc(var(--r) * -1.4s);
+}
+
+.jeu-plein .halo {
+  animation-name: noel-respire;
+  animation-duration: 1.3s;
+  animation-timing-function: ease-in-out;
+}
+
+.noel-guirlande.pause .lum,
+.noel-guirlande.pause .halo {
+  animation-play-state: paused;
+}
+
+@keyframes noel-chenille {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  45%,
+  100% {
+    opacity: 0.12;
+  }
+}
+
+@keyframes noel-alterne {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.12;
+  }
+}
+
+@keyframes noel-couleurs {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  40%,
+  92% {
+    opacity: 0.12;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes noel-vague {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes noel-respire {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Un élément de Noël posé sur le bord du haut de chaque bloc (placé par script.js, dans <main>). */
+.noel-main {
+  position: relative;
+}
+
+.noel-coin {
+  position: absolute;
+  z-index: 2;
+  width: clamp(54px, 5.4vw, 84px);
+  margin: 0;
+  rotate: 7deg;
+  pointer-events: none;
+}
+
+.noel-coin.gauche {
+  rotate: -7deg;
+}
+
+.noel-coin svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.noel-coin .a-float,
+.noel-coin .a-bob {
+  animation: noel-flotte 3.8s ease-in-out infinite;
+}
+
+.noel-coin.gauche .a-float,
+.noel-coin.gauche .a-bob {
+  animation-delay: -1.9s;
+}
+
+@keyframes noel-flotte {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes noel-balance {
+  0%,
+  100% {
+    rotate: -4deg;
+  }
+  50% {
+    rotate: 4deg;
+  }
+}
+
+/* Sur fond sombre, les dessins prennent un liseré blanc d'autocollant, pour que leurs traits noirs restent visibles. */
+:root[data-theme='dark'] .noel-coin svg,
+.on-dark .noel-coin svg,
+.dark-section .noel-coin svg {
+  filter: drop-shadow(1.5px 0 0 #f4f4f4) drop-shadow(-1.5px 0 0 #f4f4f4) drop-shadow(0 1.5px 0 #f4f4f4) drop-shadow(0 -1.5px 0 #f4f4f4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .noel-coin svg {
+    filter: drop-shadow(1.5px 0 0 #f4f4f4) drop-shadow(-1.5px 0 0 #f4f4f4) drop-shadow(0 1.5px 0 #f4f4f4) drop-shadow(0 -1.5px 0 #f4f4f4);
+  }
+}
+
+@media (max-width: 760px) {
+  .noel-guirlande {
+    left: 14px;
+    right: 14px;
+  }
+
+  /* La guirlande laisse la place au haut du bloc. */
+  .noel .noel-host > .hero-head {
+    margin-top: 22px;
+  }
+
+  .noel-coin {
+    width: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .noel-guirlande .nb,
+  .noel-guirlande .lum,
+  .noel-guirlande .halo,
+  .noel-coin .a-bob,
+  .noel-coin .a-float,
   .noel-pendu {
     animation: none;
   }

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Deux cloches de Noël attachées par un nœud.">
+  <title>Cloches de Noël — One Technologie</title>
+
+  <g class="a-float">
+    <g transform="translate(6 6)" fill="#111111"><circle cx="74" cy="112" r="40"/><circle cx="128" cy="112" r="40"/></g>
+    <g transform="rotate(14 74 80)"><path d="M44 136 C48 120 50 76 74 74 C98 76 100 120 104 136 Z" fill="#EDE3CF" stroke="#111111" stroke-width="3" stroke-linejoin="round"/><rect x="40" y="132" width="68" height="10" rx="5" fill="#EDE3CF" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/><circle cx="74" cy="148" r="7" fill="#8A5A12" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 88 Q56 106 54 122" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/></g>
+    <g transform="rotate(-14 128 80)"><path d="M98 136 C102 120 104 76 128 74 C152 76 154 120 158 136 Z" fill="#EDE3CF" stroke="#111111" stroke-width="3" stroke-linejoin="round"/><rect x="94" y="132" width="68" height="10" rx="5" fill="#EDE3CF" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/><circle cx="128" cy="148" r="7" fill="#8A5A12" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/><path d="M114 88 Q110 106 108 122" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/></g>
+    <path d="M101 66 C80 42 62 54 101 66 C140 54 122 42 101 66 Z" fill="#E9B10A" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M101 66 L88 96 M101 66 L114 96" stroke="#E9B10A" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="101" cy="66" r="7" fill="#E9B10A" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M101 58 V30" stroke="#111111" stroke-width="3"/>
+  </g>
+</svg>

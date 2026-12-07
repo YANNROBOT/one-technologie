@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Un sucre d'orge à rayures.">
+  <title>Sucre d'orge — One Technologie</title>
+
+  <g class="a-float" transform="rotate(14 112 120)">
+    <path d="M84 176 V78 A30 30 0 0 1 144 78 V92" fill="none" stroke="#111111" stroke-width="32" stroke-linecap="round" transform="translate(6 6)"/>
+    <path d="M84 176 V78 A30 30 0 0 1 144 78 V92" fill="none" stroke="#111111" stroke-width="32" stroke-linecap="round"/>
+    <path d="M84 176 V78 A30 30 0 0 1 144 78 V92" fill="none" stroke="#FBF5E6" stroke-width="25" stroke-linecap="round"/>
+    <path d="M84 176 V78 A30 30 0 0 1 144 78 V92" fill="none" stroke="#E9B10A" stroke-width="25" stroke-dasharray="11 13" stroke-linecap="butt"/>
+    <path d="M78 168 V82 A34 34 0 0 1 92 56" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  </g>
+</svg>

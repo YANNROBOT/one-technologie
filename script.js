@@ -2289,19 +2289,18 @@
   })();
 
   // ---------- Noël ----------
-  // Pendant les fêtes (classe « noel » posée dans le <head>, du 1er décembre au 6 janvier), les décorations du
-  // <template id="noel"> sont posées dans la page : guirlande en haut de la première section, boules et neige sur la
-  // couverture de l'accueil, sapin et cadeaux au pied de l'appel du bas de page, message dans le pied de page.
+  // Pendant les fêtes (classe « noel » posée dans le <head>, du 1er décembre au 6 janvier), les décorations sont posées
+  // dans la page : guirlande lumineuse en haut de la première section, boules et neige sur la couverture de l'accueil,
+  // sapin et cadeaux au pied de l'appel du bas de page, message dans le pied de page, et un élément de Noël dans le coin
+  // de chaque bloc (modèles dans le <template id="noel">, fabriqué par construire.mjs).
   (function () {
     var modele = document.getElementById('noel');
     if (!root.classList.contains('noel') || !modele || !modele.content) return;
     var deco = modele.content;
-    var premiere = !document.body.classList.contains('bare') && document.querySelector('main > :first-child');
-    var guirlande = deco.querySelector('.noel-guirlande');
-    if (premiere && guirlande) {
-      premiere.classList.add('noel-host');
-      premiere.insertBefore(guirlande, premiere.firstChild);
-    }
+    var nue = document.body.classList.contains('bare');
+    var main = document.querySelector('main');
+    var premiere = !nue && main && main.firstElementChild;
+    if (premiere) guirlande(premiere);
     var couverture = document.querySelector('.hero-platine');
     if (couverture) {
       deco.querySelectorAll('.noel-pendu').forEach(function (b) { couverture.appendChild(b); });
@@ -2312,6 +2311,125 @@
     var message = deco.querySelector('.noel-msg');
     var bas = document.querySelector('.end-bottom');
     if (message && bas) bas.parentNode.insertBefore(message, bas);
+    if (main && !nue) coins(main);
+
+    // Un élément de Noël posé sur le bord du haut de chaque bloc de la page, tour à tour à droite et à gauche. Il est
+    // placé dans <main> (et non dans le bloc, qui peut couper ce qui dépasse), à la hauteur du bloc, et replacé quand la
+    // page change de taille.
+    function coins(main) {
+      var modeles = deco.querySelectorAll('.noel-coin');
+      if (!modeles.length) return;
+      var poses = [];
+      Array.prototype.forEach.call(main.children, function (bloc) {
+        if (bloc === premiere || /^(SCRIPT|TEMPLATE|DIALOG|NAV)$/.test(bloc.tagName) || bloc.classList.contains('facts-bar') || bloc.offsetHeight < 160) return;
+        var coin = modeles[poses.length % modeles.length].cloneNode(true);
+        coin.classList.add(poses.length % 2 ? 'gauche' : 'droite');
+        poses.push([bloc, coin]);
+      });
+      if (!poses.length) return;
+      main.classList.add('noel-main');
+      poses.forEach(function (p) { main.appendChild(p[1]); });
+      function place() {
+        var marge = Math.min(40, Math.max(14, main.clientWidth * 0.03));
+        poses.forEach(function (p) {
+          var bloc = p[0], coin = p[1];
+          // Pas assez de place au-dessus du bloc (un menu collé juste avant) : l'élément ne s'affiche pas.
+          var avant = bloc.previousElementSibling;
+          while (avant && getComputedStyle(avant).position === 'absolute') avant = avant.previousElementSibling;
+          coin.style.display = avant && bloc.offsetTop - (avant.offsetTop + avant.offsetHeight) < coin.offsetHeight - 12 ? 'none' : '';
+          coin.style.top = bloc.offsetTop - coin.offsetHeight + 12 + 'px';
+          coin.style.left = (coin.classList.contains('gauche') ? bloc.offsetLeft + marge : bloc.offsetLeft + bloc.offsetWidth - coin.offsetWidth - marge) + 'px';
+        });
+      }
+      place();
+      if ('ResizeObserver' in window) new ResizeObserver(place).observe(main);
+      window.addEventListener('load', place);
+    }
+
+    // La guirlande : dessinée à la largeur exacte du bloc (aucune ampoule coupée), redessinée quand il change de taille.
+    // Ses jeux de lumière changent toutes les 6 secondes : chenillard, alternance, couleurs, vague, scintillement, plein feu.
+    function guirlande(hote) {
+      hote.classList.add('noel-host');
+      var boite = document.createElement('div');
+      boite.className = 'noel-guirlande';
+      boite.setAttribute('aria-hidden', 'true');
+      hote.insertBefore(boite, hote.firstChild);
+      var couleurs = ['#FF8787', '#12B886', '#FFE066'];
+      var largeur = 0;
+      function dessine() {
+        var w = Math.round(boite.clientWidth);
+        if (!w || w === largeur) return;
+        largeur = w;
+        var petit = w < 600;
+        var creux = Math.max(1, Math.round(w / (petit ? 150 : 210)));
+        var pas = w / creux;
+        var parCreux = Math.max(3, Math.round(pas / (petit ? 34 : 40)));
+        var chute = petit ? 9 : 13;
+        var trace = 'M0 6';
+        var ampoules = '';
+        var n = 0;
+        for (var c = 0; c < creux; c++) {
+          var x0 = c * pas;
+          trace += ' Q' + (x0 + pas / 2).toFixed(1) + ' ' + (6 + chute * 2) + ' ' + (x0 + pas).toFixed(1) + ' 6';
+          for (var k = 0; k < parCreux; k++) {
+            var t = (k + 0.5) / parCreux;
+            var x = x0 + pas * t;
+            var y = 6 + 2 * chute * 2 * t * (1 - t);
+            var angle = (-Math.atan((2 * chute * 2 * (1 - 2 * t)) / pas) * 180) / Math.PI * 0.6;
+            var teinte = couleurs[n % 3];
+            ampoules +=
+              '<g class="nb" style="--i:' + n + ';--c:' + (n % 3) + ';--r:' + Math.random().toFixed(2) + '" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + angle.toFixed(1) + ')">' +
+              '<circle class="halo" cx="0" cy="15" r="17" fill="url(#noel-halo-' + (n % 3) + ')"/>' +
+              '<path d="M0 5 C-7.5 8 -8.5 19 0 25 C8.5 19 7.5 8 0 5 Z" fill="#868E96" fill-opacity="0.45" stroke="#111111" stroke-width="1.5"/>' +
+              '<path class="lum" d="M0 5 C-7.5 8 -8.5 19 0 25 C8.5 19 7.5 8 0 5 Z" fill="' + teinte + '" stroke="#111111" stroke-width="1.5"/>' +
+              '<ellipse class="lum" cx="-2.6" cy="12" rx="1.6" ry="3.2" fill="#FFFFFF" opacity="0.75"/>' +
+              '<rect x="-3.8" y="-1" width="7.6" height="7" rx="1.6" fill="#ADB5BD" stroke="#111111" stroke-width="1.4"/></g>';
+            n++;
+          }
+        }
+        var halos = couleurs
+          .map(function (h, j) {
+            return '<radialGradient id="noel-halo-' + j + '"><stop offset="0" stop-color="' + h + '" stop-opacity="0.75"/><stop offset="1" stop-color="' + h + '" stop-opacity="0"/></radialGradient>';
+          })
+          .join('');
+        boite.innerHTML =
+          '<svg width="' + w + '" height="' + (chute * 2 + 34) + '" viewBox="0 0 ' + w + ' ' + (chute * 2 + 34) + '" focusable="false"><defs>' + halos + '</defs>' +
+          '<path d="' + trace + '" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="2" cy="6" r="3.5" fill="currentColor"/><circle cx="' + (w - 2) + '" cy="6" r="3.5" fill="currentColor"/>' +
+          ampoules + '</svg>';
+      }
+      dessine();
+      if ('ResizeObserver' in window) new ResizeObserver(dessine).observe(boite);
+      else window.addEventListener('resize', dessine);
+      if (still) return;
+      var jeux = ['chenille', 'alterne', 'couleurs', 'vague', 'scintille', 'plein'];
+      var tour = 0, minuteur = 0, visible = true;
+      function joue() {
+        jeux.forEach(function (j) { boite.classList.remove('jeu-' + j); });
+        boite.classList.add('jeu-' + jeux[tour % jeux.length]);
+        tour++;
+      }
+      function lance() {
+        if (minuteur || !visible || document.hidden) return;
+        boite.classList.remove('pause');
+        joue();
+        minuteur = setInterval(joue, 6000);
+      }
+      function arrete() {
+        clearInterval(minuteur);
+        minuteur = 0;
+        boite.classList.add('pause');
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) {
+          visible = e[0].isIntersecting;
+          visible ? lance() : arrete();
+        }).observe(boite);
+      }
+      document.addEventListener('visibilitychange', function () {
+        document.hidden ? arrete() : lance();
+      });
+      lance();
+    }
 
     // La neige : quelques flocons dessinés sur un canevas, arrêtés hors de l'écran et quand la page est cachée.
     function neige(zone) {
