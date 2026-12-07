@@ -2365,12 +2365,16 @@
         var pas = w / creux;
         var parCreux = Math.max(3, Math.round(pas / (petit ? 34 : 40)));
         var chute = petit ? 9 : 13;
-        var trace = 'M0 6';
+        // Le fil continue au-delà des deux bouts et s'efface en fondu : on n'en voit pas l'extrémité.
+        var fondu = petit ? 14 : 24;
+        var trace = 'M' + (-pas).toFixed(1) + ' 6';
+        for (var f = -1; f <= creux; f++) {
+          trace += ' Q' + (f * pas + pas / 2).toFixed(1) + ' ' + (6 + chute * 2) + ' ' + ((f + 1) * pas).toFixed(1) + ' 6';
+        }
         var ampoules = '';
         var n = 0;
         for (var c = 0; c < creux; c++) {
           var x0 = c * pas;
-          trace += ' Q' + (x0 + pas / 2).toFixed(1) + ' ' + (6 + chute * 2) + ' ' + (x0 + pas).toFixed(1) + ' 6';
           for (var k = 0; k < parCreux; k++) {
             var t = (k + 0.5) / parCreux;
             var x = x0 + pas * t;
@@ -2392,9 +2396,14 @@
             return '<radialGradient id="noel-halo-' + j + '"><stop offset="0" stop-color="' + h + '" stop-opacity="0.75"/><stop offset="1" stop-color="' + h + '" stop-opacity="0"/></radialGradient>';
           })
           .join('');
+        var bout = (fondu / (w + 2 * fondu)).toFixed(4);
+        var fil =
+          '<linearGradient id="noel-fil" gradientUnits="userSpaceOnUse" x1="' + -fondu + '" y1="0" x2="' + (w + fondu) + '" y2="0">' +
+          '<stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset="' + bout + '" stop-color="currentColor"/>' +
+          '<stop offset="' + (1 - bout).toFixed(4) + '" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>';
         boite.innerHTML =
-          '<svg width="' + w + '" height="' + (chute * 2 + 34) + '" viewBox="0 0 ' + w + ' ' + (chute * 2 + 34) + '" focusable="false"><defs>' + halos + '</defs>' +
-          '<path d="' + trace + '" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="2" cy="6" r="3.5" fill="currentColor"/><circle cx="' + (w - 2) + '" cy="6" r="3.5" fill="currentColor"/>' +
+          '<svg width="' + w + '" height="' + (chute * 2 + 34) + '" viewBox="0 0 ' + w + ' ' + (chute * 2 + 34) + '" focusable="false"><defs>' + halos + fil + '</defs>' +
+          '<path d="' + trace + '" fill="none" stroke="url(#noel-fil)" stroke-width="1.8"/>' +
           ampoules + '</svg>';
       }
       dessine();
