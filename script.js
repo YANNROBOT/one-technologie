@@ -2313,6 +2313,11 @@
       deco.querySelectorAll('.noel-sol, .noel-pendu.p3, .noel-pendu.p4').forEach(function (d) { appel.appendChild(d); });
       if (!still) neige(appel);
     }
+    // L'en-tête des pages intérieures de One Technologie (Services, Réalisations, À propos, Questions, Contact…) a sa neige.
+    if (premiere && premiere.classList.contains('page-top') && !still) {
+      premiere.classList.add('noel-host');
+      neige(premiere);
+    }
     // La couverture de la page Éducation (bleue) a sa neige.
     var couvEdu = document.body.classList.contains('edu') && document.querySelector('main > .page-hero');
     if (couvEdu && !still) {
