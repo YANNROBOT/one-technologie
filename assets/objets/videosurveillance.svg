@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Une caméra de surveillance sur son support mural, reliée par Wi-Fi.">
+  <title>Vidéosurveillance — One Technologie</title>
+  <g class="a-burst" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round">
+    <path d="M30 50 l-9 -9"/>
+    <path d="M22 72 h-13"/>
+    <path d="M44 32 l-3 -12"/>
+  </g>
+
+  <g class="a-float" transform="rotate(10 100 90) translate(0 -8)">
+    <g transform="translate(6 6)" fill="#111111"><rect x="150" y="30" width="30" height="66" rx="8"/><path d="M152 58 L128 72 L134 84 L156 70 Z"/><rect x="34" y="62" width="112" height="22" rx="9"/><rect x="40" y="74" width="100" height="50" rx="14"/><rect x="24" y="84" width="30" height="34" rx="9"/></g>
+    <rect x="150" y="30" width="30" height="66" rx="8" fill="#FBF5E6" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="165" cy="42" r="3" fill="#111111"/><circle cx="165" cy="84" r="3" fill="#111111"/>
+    <path d="M152 58 L128 72 L134 84 L156 70 Z" fill="#8A5A12" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="40" y="74" width="100" height="50" rx="14" fill="#E9B10A" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="34" y="62" width="112" height="22" rx="9" fill="#EDE3CF" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M84 100 H126 M96 112 H126" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+    <rect x="24" y="84" width="30" height="34" rx="9" fill="#111111" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="39" cy="101" r="10" fill="#8A5A12" stroke="#FBF5E6" stroke-width="2.5"/>
+    <circle cx="35" cy="97" r="3" fill="#FFFFFF"/>
+    <circle cx="68" cy="96" r="4.5" fill="#8A5A12" stroke="#111111" stroke-width="2"/>
+  </g>
+  <g class="a-pop" transform="translate(146 140) rotate(-12)">
+    <g transform="translate(6 6)" fill="#111111"><circle cx="0" cy="0" r="24"/></g>
+    <circle cx="0" cy="0" r="24" fill="#EDE3CF" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-13.5 -1.9 A18 18 0 0 1 13.5 -1.9" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/><path d="M-6.8 4.1 A9 9 0 0 1 6.8 4.1" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="10" r="3.6" fill="#111111"/>
+  </g>
+</svg>

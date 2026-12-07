@@ -1967,6 +1967,19 @@ main {
   color: var(--ink-2);
 }
 
+/* Un nombre impair de services : le dernier prend toute la largeur, sa liste sur deux colonnes. */
+@media (min-width: 761px) {
+  .svcs > .svc:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .svcs > .svc:last-child:nth-child(odd) ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+    align-content: start;
+  }
+}
+
 .svc ul {
   display: flex;
   flex: 1;
@@ -7098,21 +7111,22 @@ body.bare main {
     border-color 200ms ease,
     scale 200ms var(--ease);
 }
+/* Dix tuiles sur quatre rangées : assez basses pour que l'étape tienne à l'écran sans défiler (1 280 × 650). */
 .qd-tile {
-  min-height: 74px;
-  padding: 12px 40px 12px 14px;
+  min-height: 56px;
+  padding: 8px 40px 8px 12px;
   border-radius: 18px;
   font-size: 14.5px;
   line-height: 1.2;
 }
 .qd-tile i {
   display: grid;
-  width: 44px;
+  width: 38px;
   flex: none;
   place-items: center;
 }
 .qd-tile .objet {
-  width: 44px;
+  width: 38px;
   height: auto;
   filter: drop-shadow(1px 0 0 #f4f4f4) drop-shadow(-1px 0 0 #f4f4f4) drop-shadow(0 1px 0 #f4f4f4) drop-shadow(0 -1px 0 #f4f4f4);
 }
