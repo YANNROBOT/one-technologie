@@ -2546,6 +2546,80 @@
     }
   })();
 
+  // ---------- Rangées de pastilles sur une seule ligne ----------
+  // Les raccourcis de la page Services et les filtres des Réalisations tiennent sur une seule ligne, à toutes les
+  // tailles d'écran. Quand toutes les pastilles ne tiennent pas, la rangée défile : au doigt, au pavé tactile, en la
+  // faisant glisser avec la souris, ou avec les deux flèches rondes qui apparaissent du côté où il reste des pastilles.
+  (function () {
+    var rangees = document.querySelectorAll('.jump, .filters');
+    if (!rangees.length) return;
+    var fleche = function (sens) {
+      return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="' +
+        (sens < 0 ? 'M14.5 6l-6 6 6 6' : 'M9.5 6l6 6-6 6') +
+        '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    };
+    var fr = (document.documentElement.lang || 'fr').indexOf('en') !== 0;
+    [].forEach.call(rangees, function (rangee) {
+      var cadre = document.createElement('div');
+      cadre.className = 'row-scroll' + (rangee.classList.contains('jump') ? ' is-jump' : ' is-filters');
+      rangee.parentNode.insertBefore(cadre, rangee);
+      cadre.appendChild(rangee);
+      var boutons = [-1, 1].map(function (sens) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'row-arrow ' + (sens < 0 ? 'prev' : 'next');
+        b.tabIndex = -1;
+        b.setAttribute('aria-hidden', 'true');
+        b.title = sens < 0 ? (fr ? 'Précédent' : 'Previous') : fr ? 'Suivant' : 'Next';
+        b.innerHTML = fleche(sens);
+        b.addEventListener('click', function () {
+          rangee.scrollBy({ left: sens * Math.max(160, rangee.clientWidth * 0.7), behavior: still ? 'auto' : 'smooth' });
+        });
+        cadre.appendChild(b);
+        return b;
+      });
+      var etat = function () {
+        var reste = rangee.scrollWidth - rangee.clientWidth;
+        cadre.classList.toggle('can-prev', reste > 2 && rangee.scrollLeft > 2);
+        cadre.classList.toggle('can-next', reste > 2 && rangee.scrollLeft < reste - 2);
+      };
+      rangee.addEventListener('scroll', etat, { passive: true });
+      if ('ResizeObserver' in window) new ResizeObserver(etat).observe(rangee);
+      window.addEventListener('load', etat);
+      etat();
+
+      // Faire glisser la rangée avec la souris. Un glisser de plus de 5 px n'ouvre pas la pastille lâchée.
+      var depart = null, glisse = false;
+      rangee.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0 || rangee.scrollWidth <= rangee.clientWidth) return;
+        depart = { x: e.clientX, gauche: rangee.scrollLeft };
+        glisse = false;
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!depart) return;
+        var dx = e.clientX - depart.x;
+        if (!glisse && Math.abs(dx) > 5) {
+          glisse = true;
+          cadre.classList.add('is-dragging');
+        }
+        if (glisse) rangee.scrollLeft = depart.gauche - dx;
+      });
+      window.addEventListener('pointerup', function () {
+        if (!depart) return;
+        depart = null;
+        cadre.classList.remove('is-dragging');
+        if (glisse) setTimeout(function () { glisse = false; }, 0);
+      });
+      rangee.addEventListener('click', function (e) {
+        if (glisse) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+      rangee.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    });
+  })();
+
   // Le script est allé jusqu'au bout : le filet de sécurité du <head> ne retirera pas « js ».
   root.classList.add('anim-ok');
 })();

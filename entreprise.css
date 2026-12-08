@@ -9607,3 +9607,185 @@ body.company {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   8 décembre 2026 : les raccourcis de la page Services et les filtres des Réalisations tiennent sur une seule ligne,
+   à toutes les tailles d'écran ; la rangée défile (doigt, pavé tactile, souris qu'on fait glisser, flèches rondes).
+   Le cadre « row-scroll » est posé par script.js autour de la rangée ; il porte les marges qu'avait la rangée.
+   ========================================================================== */
+.row-scroll {
+  position: relative;
+}
+
+.row-scroll > .jump,
+.row-scroll > .filters {
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-block: 4px;
+}
+
+.row-scroll > .jump::-webkit-scrollbar,
+.row-scroll > .filters::-webkit-scrollbar {
+  display: none;
+}
+
+.row-scroll > .jump > *,
+.row-scroll > .filters > * {
+  flex: none;
+  white-space: nowrap;
+}
+
+.row-scroll.is-dragging > * {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.row-scroll.is-jump {
+  margin-top: calc(clamp(90px, 11vw, 150px) * -0.78);
+}
+
+.row-scroll.is-jump + .svcs {
+  margin-top: calc(clamp(90px, 11vw, 150px) * -0.74);
+}
+
+.row-scroll.is-filters {
+  margin-bottom: clamp(18px, 2.4vw, 30px);
+}
+
+main > section:has(> .row-scroll.is-filters:first-child) {
+  margin-top: calc(clamp(90px, 11vw, 150px) * -0.78);
+}
+
+/* Les flèches : un rond plein de chaque côté, seulement quand il reste des pastilles cachées de ce côté. */
+.row-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--btn);
+  color: var(--btn-ink);
+  box-shadow: 0 6px 18px rgba(11, 13, 15, 0.25);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 -50%;
+  scale: 0.8;
+  transition: opacity 200ms ease, scale 200ms ease;
+}
+
+.row-arrow.prev {
+  left: -6px;
+}
+
+.row-arrow.next {
+  right: -6px;
+}
+
+.row-scroll.can-prev .row-arrow.prev,
+.row-scroll.can-next .row-arrow.next {
+  opacity: 1;
+  pointer-events: auto;
+  scale: 1;
+}
+
+.row-arrow:hover {
+  scale: 1.08;
+}
+
+.row-arrow:active {
+  scale: 0.92;
+}
+
+/* Sur téléphone, on fait glisser au doigt : pas de flèches. */
+@media (max-width: 760px), (pointer: coarse) {
+  .row-arrow {
+    display: none;
+  }
+}
+
+/* Boutons de fermeture (8 décembre 2026) : au survol, la croix fait un quart de tour et le rond grossit un peu ;
+   au clic, le bouton s'enfonce et une onde part autour. La croix du menu ouvert fait de même. */
+.testi-close,
+.tool-close,
+.menu-btn {
+  position: relative;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+.tool-close {
+  position: absolute;
+}
+.testi-close > svg,
+.tool-close > svg,
+.menu-btn[aria-expanded='true'] span {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.testi-close::after,
+.tool-close::after,
+.menu-btn[aria-expanded='true']::after {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 currentColor;
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+}
+.testi-close:hover,
+.testi-close:focus-visible,
+.tool-close:hover,
+.tool-close:focus-visible,
+.menu-btn[aria-expanded='true']:hover,
+.menu-btn[aria-expanded='true']:focus-visible {
+  transform: scale(1.08);
+}
+.testi-close:hover > svg,
+.testi-close:focus-visible > svg,
+.tool-close:hover > svg,
+.tool-close:focus-visible > svg,
+.menu-btn[aria-expanded='true']:hover span,
+.menu-btn[aria-expanded='true']:focus-visible span {
+  transform: rotate(90deg);
+}
+.testi-close:hover {
+  background: #ffffff;
+}
+.testi-close:active,
+.tool-close:active,
+.menu-btn[aria-expanded='true']:active {
+  transform: scale(0.88);
+  transition-duration: 0.08s;
+}
+.testi-close:active > svg,
+.tool-close:active > svg,
+.menu-btn[aria-expanded='true']:active span {
+  transform: rotate(180deg) scale(0.9);
+}
+.testi-close:active::after,
+.tool-close:active::after,
+.menu-btn[aria-expanded='true']:active::after {
+  animation: fermer-onde 0.45s ease-out;
+}
+@keyframes fermer-onde {
+  from { box-shadow: 0 0 0 0 currentColor; opacity: 0.35; }
+  to { box-shadow: 0 0 0 12px currentColor; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .testi-close, .tool-close, .menu-btn,
+  .testi-close > svg, .tool-close > svg, .menu-btn span { transition: none; }
+  .testi-close:hover, .testi-close:active, .tool-close:hover, .tool-close:active,
+  .menu-btn[aria-expanded='true']:hover, .menu-btn[aria-expanded='true']:active { transform: none; }
+  .testi-close:hover > svg, .testi-close:active > svg, .tool-close:hover > svg, .tool-close:active > svg,
+  .menu-btn[aria-expanded='true']:hover span, .menu-btn[aria-expanded='true']:active span { transform: none; }
+  .testi-close::after, .tool-close::after, .menu-btn::after { animation: none !important; }
+}
